@@ -1,0 +1,6 @@
+{
+  "name": "essay-team",
+  "version": "1.0.0",
+  "description": "A team of five Claude Code sub-agents for university essays: find Google Scholar sources, verify them, plan and draft against the mark scheme, humanize the prose, and mark → fix → re-mark. Harvard referencing.",
+  "keywords": ["essay", "academic", "harvard", "google-scholar", "openalex", "sub-agents"]
+}

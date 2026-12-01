@@ -1,0 +1,17 @@
+{
+  "name": "essay-team",
+  "owner": {
+    "name": "essay-team"
+  },
+  "metadata": {
+    "description": "Essay Team: sub-agents for researching, drafting, humanizing and marking university essays."
+  },
+  "plugins": [
+    {
+      "name": "essay-team",
+      "source": "./",
+      "description": "Five sub-agents for university essays: source-finder, source-checker, essay-writer, humanizer, marker. Harvard referencing, Google Scholar sources.",
+      "version": "1.0.0"
+    }
+  ]
+}
