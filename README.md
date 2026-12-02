@@ -47,3 +47,7 @@ Check your university's policy on AI use and declare AI help where required. The
 ## Credits
 
 `skills/humanizer/` is [blader/humanizer](https://github.com/blader/humanizer) v4.0.0 by Siqi Chen, MIT License (see `skills/humanizer/LICENSE`).
+
+## License
+
+MIT © 2026 Segujja8. See [LICENSE](LICENSE). The bundled `skills/humanizer/` keeps its own MIT license.
