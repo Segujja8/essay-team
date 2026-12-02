@@ -50,7 +50,7 @@ It writes `plan.md` (section by section, matched to the mark scheme) and `essay-
 
 ## 3b. Humanize: `humanizer`
 Launch the `humanizer` agent on `essay-draft.md`, passing `checked-sources.md` and any sample of the user's own writing (ask once whether they have one, such as a past essay; it helps match their voice).
-It removes the patterns from Wikipedia's "Signs of AI writing" guide (puffery, AI vocabulary, negative parallelisms, rule of three, -ing tack-ons, vague attributions, em-dash overuse) and replaces vague claims with specifics from the sources. Citations, meaning and word count stay the same. It writes `essay-draft-v1-humanized.md` and `humanizer-report.md`.
+It loads the **humanizer** skill ([blader/humanizer](https://github.com/blader/humanizer) v4, based on Wikipedia's "Signs of AI writing") and applies its 26 patterns: not-X-but-Y contrasts, one-line closers, forced triads, dashes, inflated claims, AI words, -ing tack-ons, borrowed authority, bold labels and chatbot leftovers. It replaces vague claims with specifics from the sources. Citations, meaning and word count stay the same. It writes `essay-draft-v1-humanized.md` and `humanizer-report.md`.
 
 Show the user the plan summary and the humanizer's top fixes. Then **pause and offer them the chance to edit the draft** (the student's own edits and voice come next). If they say "continue", go on.
 

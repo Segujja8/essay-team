@@ -11,7 +11,7 @@ source-finder → source-checker → essay-writer → humanizer → marker ⟲ (
 | `source-finder` | Finds ~10 academic sources on the question (via OpenAlex, each checked against Google Scholar) |
 | `source-checker` | Verifies every source exists and says what's claimed; removes made-up citations |
 | `essay-writer` | Plans section by section against the mark scheme, then drafts using only verified sources |
-| `humanizer` | Removes AI-writing patterns from [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) |
+| `humanizer` | Removes AI-writing patterns using the bundled [humanizer](https://github.com/blader/humanizer) skill (based on [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)), keeping every citation |
 | `marker` | Marks the draft against the mark scheme out of 100, saying where marks are lost and why |
 
 Referencing is always **Harvard (Cite Them Right)**, and every source must come from **Google Scholar**.
@@ -43,3 +43,7 @@ Output files: `sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-
 ## Academic integrity
 
 Check your university's policy on AI use and declare AI help where required. The marker's score is an estimate, not a real grade. Read and edit the draft yourself; the argument should be yours.
+
+## Credits
+
+`skills/humanizer/` is [blader/humanizer](https://github.com/blader/humanizer) v4.0.0 by Siqi Chen, MIT License (see `skills/humanizer/LICENSE`).
