@@ -67,7 +67,8 @@ bash ~/.claude/skills/lecture-podcast/make_audio.sh "lecture-podcasts/<stem>-scr
 
 If that path doesn't exist (for example when installed as a plugin), find `make_audio.sh` with `find ~/.claude -path '*skills/lecture-podcast/make_audio.sh'` and use that path.
 
-The script uses macOS's built-in British voice (Daniel) and turns `[PAUSE n]` into n seconds of silence. It prints the duration. If the user names another voice, pass it as a third argument (e.g. `Serena`, if installed). Check the file exists and its length is within the target range. If it's far outside it, adjust the script and regenerate.
+The script picks the most natural-sounding English (England) voice installed, starting with the neural ones: Jamie (Premium), then Serena (Premium), then the Enhanced voices. It falls back to Daniel. It turns `[PAUSE n]` into n seconds of silence and prints the duration and voice used. If the user names a voice, pass it as a third argument (e.g. `"Serena (Premium)"`).
+If the script prints a note that no natural voice is installed, tell the user once how to get one: System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → English (United Kingdom) → download **Jamie (Premium)** (male) or **Serena (Premium)** (female). It's free and is used automatically from then on. Check the file exists and its length is within the target range. If it's far outside it, adjust the script and regenerate.
 
 If audio can't be generated (not on a Mac, or the command fails), say so and give the narration-ready script, which works with any text-to-speech app.
 

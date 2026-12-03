@@ -55,13 +55,13 @@ For students who learn by listening. Upload your lecture slides and `/lecture-po
 - Ends with key takeaways and a five-question knowledge check, with pauses to think
 - Keeps what the slides say separate from the tutor's own analysis, and never invents references
 
-You get an **M4A audio file** (made with the Mac's built-in British voice), the **script** and a **revision sheet** with slide numbers. If the **Google Drive** connector is on, all three go into a `Lecture Podcasts` folder in your Drive. You can then play the episodes in the Drive app on your phone, offline too, or add the notes to **NotebookLM**.
+You get an **M4A audio file** (read by a natural English voice from England), the **script** and a **revision sheet** with slide numbers. If the **Google Drive** connector is on, all three go into a `Lecture Podcasts` folder in your Drive. You can then play the episodes in the Drive app on your phone, offline too, or add the notes to **NotebookLM**.
 
 ```
 /lecture-podcast @week-3-slides.pdf
 ```
 
-Audio needs macOS. On other systems you get the narration-ready script for any text-to-speech app.
+**For the most natural voice**, download a free Premium voice once: System Settings → Accessibility → Spoken Content → System voice → Manage Voices… → English (United Kingdom) → **Jamie (Premium)** (male) or **Serena (Premium)** (female). The podcast uses it automatically. Audio needs macOS. On other systems you get the narration-ready script for any text-to-speech app.
 
 ## Academic integrity
 
