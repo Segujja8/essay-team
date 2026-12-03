@@ -13,7 +13,10 @@ source-finder → source-checker → essay-writer → humanizer → marker ⟲ (
 ```
 
 ## 0. Set up
-- Gather the inputs from the arguments or the working folder: the **essay question**, the **mark scheme**, and any **example essays**. If either the question or the mark scheme is missing, ask for it before starting.
+- Gather the inputs from the arguments or the working folder: **degree and subject**, **year of study**, the **essay question**, the **essay description**, the **assignment brief**, the **marking rubric / mark scheme**, the **word count**, the **referencing style**, any **lecture materials or essential readings**, and any **example essays**.
+- Read every assessment document in full. Tell the user which documents you reviewed. If the question, description, brief or rubric is missing, incomplete or unreadable, ask for it before starting.
+- Ask any essential clarifying questions in one go (for example a conflict between the question and the rubric, or a referencing style other than Harvard). Then proceed.
+- If the user wants **a plan only** (no essay written), run steps 1–3 with essay-writer in **plan-only** mode and stop after `plan.md`.
 - Settings (use the default when not given): target mark **70** (a First), maximum **4** mark/fix rounds, word count from the question or mark scheme (otherwise ask).
 - **Referencing is always Harvard style, and every source must come from Google Scholar.** These are fixed rules (see "Referencing rules" below), not defaults. Pass them to every agent you launch.
 
@@ -45,8 +48,23 @@ It opens every source and checks it actually says what source-finder claimed. It
 If fewer than 6 sources are verified, run source-finder again for the gaps and then re-check, before moving on.
 
 ## 3. Plan and draft: `essay-writer`
-Launch the `essay-writer` agent with the mark scheme, `checked-sources.md` and any example essays.
-It writes `plan.md` (section by section, matched to the mark scheme) and `essay-draft.md`.
+Launch the `essay-writer` agent with all the assessment documents (description, brief, rubric, question), the degree, year and word count, lecture materials, `checked-sources.md` and any example essays.
+Acting as a UK lecturer and examiner, it writes `plan.md` in 12 parts:
+1. brief analysis
+2. rubric breakdown
+3. learning outcomes
+4. question analysis
+5. three thesis options and the recommended one
+6. argument progression
+7. a paragraph-by-paragraph plan (14 points per paragraph)
+8. word allocation
+9. reading strategy
+10. rubric alignment table
+11. a strict examiner self-critique and revisions
+12. a first-class checklist
+
+It then writes `essay-draft.md` from that plan.
+If essay-writer reports evidence gaps, run source-finder and source-checker for them before drafting.
 
 ## 3b. Humanize: `humanizer`
 Launch the `humanizer` agent on `essay-draft.md`, passing `checked-sources.md` and any sample of the user's own writing (ask once whether they have one, such as a past essay; it helps match their voice).
