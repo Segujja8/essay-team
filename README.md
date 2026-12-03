@@ -28,7 +28,7 @@ In Claude Code:
 Recommended: connect the **OpenAlex** connector (Connectors menu) for reliable academic search and citation checking. Without it, the agents fall back to web search.
 
 ### Manual install
-Copy `agents/*.md` into `~/.claude/agents/` and `skills/essay-team/` into `~/.claude/skills/`.
+Copy `agents/*.md` into `~/.claude/agents/`, and `skills/essay-team/`, `skills/humanizer/` and `skills/lecture-podcast/` into `~/.claude/skills/`.
 
 ## Use
 
@@ -39,6 +39,23 @@ Open Claude Code in a folder containing your essay files and run:
 ```
 
 Output files: `sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-report.md`, `marking-N.md`.
+
+## Bonus skill: Lecture Podcast
+
+For students who learn by listening. Upload your lecture slides and `/lecture-podcast` turns them into a 10–20 minute revision podcast in British English:
+
+- Filters out icebreakers, admin and filler, and keeps the theories, definitions and arguments
+- Explains each idea in plain English, then critically analyses it: strengths, weaknesses, other perspectives and real-world examples
+- Ends with key takeaways and a five-question knowledge check, with pauses to think
+- Keeps what the slides say separate from the tutor's own analysis, and never invents references
+
+You get an **M4A audio file** (made with the Mac's built-in British voice), the **script** and a **revision sheet** with slide numbers. If the **Google Drive** connector is on, all three go into a `Lecture Podcasts` folder in your Drive. You can then play the episodes in the Drive app on your phone, offline too, or add the notes to **NotebookLM**.
+
+```
+/lecture-podcast @week-3-slides.pdf
+```
+
+Audio needs macOS. On other systems you get the narration-ready script for any text-to-speech app.
 
 ## Academic integrity
 
