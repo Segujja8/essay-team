@@ -1,20 +1,26 @@
 # Essay Team
 
-A Claude Code skill that splits essay work across five sub-agents instead of one chat doing everything:
+A free Claude Code plugin for university students. It has two tools:
+
+- **`/essay-team`**: five AI agents that take an essay question and mark scheme through sources, drafting, editing and marking.
+- **`/lecture-podcast`**: turns your lecture slides into an audio revision podcast you can play on your phone.
+
+## What each part does
 
 ```
 source-finder → source-checker → essay-writer → humanizer → marker ⟲ (fix → humanize → re-mark)
 ```
 
-| Agent | Job |
-|---|---|
-| `source-finder` | Finds ~10 academic sources on the question (via OpenAlex, each checked against Google Scholar) |
-| `source-checker` | Verifies every source exists and says what's claimed; removes made-up citations |
-| `essay-writer` | Plans section by section against the mark scheme, then drafts using only verified sources |
-| `humanizer` | Removes AI-writing patterns using the bundled [humanizer](https://github.com/blader/humanizer) skill (based on [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)), keeping every citation |
-| `marker` | Marks the draft against the mark scheme out of 100, saying where marks are lost and why |
+| Bot | Job | Key features |
+|---|---|---|
+| `source-finder` | Finds the reading | Searches OpenAlex for about 10 academic sources on your question. Every one must be listed on Google Scholar. Each comes with a full Harvard reference, a link and its citation count. |
+| `source-checker` | Catches fake sources | Checks every reference against OpenAlex in one batch and flags made-up or retracted ones. Confirms each source says what's claimed. Removes anything that fails. |
+| `essay-writer` | Plans and writes | Plans section by section against your mark scheme, learns from example essays, and drafts using only checked sources. In revision mode it fixes the marker's feedback and keeps a changelog. |
+| `humanizer` | Makes it read naturally | Removes 26 AI-writing patterns, using [blader/humanizer](https://github.com/blader/humanizer) and [Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Never touches a citation, keeps the word count within 5%, and can match a sample of your own writing. |
+| `marker` | Grades it | Marks out of 100 against your mark scheme with UK bands (First, 2:1, 2:2), shows where marks are lost and checks the Harvard referencing. The team repeats fix → re-mark until your target grade, up to 4 rounds. |
+| `lecture-podcast` | Turns slides into audio | Cuts filler, explains each idea in plain English and analyses it critically. Makes a 10–20 minute British-English podcast with a 5-question quiz and a revision sheet with slide numbers, and saves them to Google Drive for your phone or NotebookLM. |
 
-Referencing is always **Harvard (Cite Them Right)**, and every source must come from **Google Scholar**.
+Referencing is always **Harvard (Cite Them Right)**, and every essay source must come from **Google Scholar**. The essay team pauses after the first draft so you can add your own edits and voice.
 
 ## Install
 
