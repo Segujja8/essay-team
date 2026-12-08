@@ -11,3 +11,4 @@ frontend/out/
 coverage/
 *.log
 data/private/
+*.tsbuildinfo
