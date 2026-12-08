@@ -85,6 +85,47 @@
     }
    }
   },
+  "/api/v1/properties/analyse": {
+   "post": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Analyse one property you found yourself (live data, no listing feed needed)",
+    "operationId": "analyse_property_api_v1_properties_analyse_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PropertyAnalysisRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/runs": {
    "get": {
     "tags": [
@@ -1402,6 +1443,290 @@
     ],
     "title": "LegalPackIn"
    },
+   "ManualPropertyIn": {
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address",
+      "examples": [
+       "23 Example Street, Leeds"
+      ]
+     },
+     "postcode": {
+      "type": "string",
+      "maxLength": 8,
+      "minLength": 5,
+      "title": "Postcode",
+      "examples": [
+       "LS4 2BB"
+      ]
+     },
+     "nation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Nation"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Inferred from the postcode if omitted"
+     },
+     "property_type": {
+      "$ref": "#/components/schemas/PropertyType"
+     },
+     "bedrooms": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 30.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bedrooms"
+     },
+     "bathrooms": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bathrooms"
+     },
+     "floor_area_sqm": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 5000.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Floor Area Sqm"
+     },
+     "tenure": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Tenure"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "lease_years_remaining": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 999.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lease Years Remaining"
+     },
+     "asking_price": {
+      "type": "integer",
+      "maximum": 100000000.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Asking Price"
+     },
+     "sale_method": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SaleMethod"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "auction_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Auction Date"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "epc_rating": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[A-Ga-g]$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Epc Rating"
+     },
+     "needs_refurbishment": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Needs Refurbishment"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 5000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "ground_rent_review": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ground Rent Review"
+     },
+     "monthly_rent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Monthly Rent"
+     },
+     "refurb_cost": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Refurb Cost"
+     },
+     "post_refurb_value": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Refurb Value"
+     },
+     "service_charge_annual": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Service Charge Annual"
+     },
+     "ground_rent_annual": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ground Rent Annual"
+     },
+     "lease_extension_cost": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lease Extension Cost"
+     },
+     "legal_pack_text": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Legal Pack Text",
+      "description": "Pasted legal pack or lease text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "postcode",
+     "property_type",
+     "asking_price"
+    ],
+    "title": "ManualPropertyIn",
+    "description": "A property you found yourself. Leave anything you don't know blank: it is reported as missing."
+   },
    "Nation": {
     "type": "string",
     "enum": [
@@ -1411,6 +1736,25 @@
      "northern_ireland"
     ],
     "title": "Nation"
+   },
+   "PropertyAnalysisRequest": {
+    "properties": {
+     "property": {
+      "$ref": "#/components/schemas/ManualPropertyIn"
+     },
+     "strategy": {
+      "$ref": "#/components/schemas/Strategy",
+      "default": "buy_to_let"
+     },
+     "options": {
+      "$ref": "#/components/schemas/AnalysisOptionsIn"
+     }
+    },
+    "type": "object",
+    "required": [
+     "property"
+    ],
+    "title": "PropertyAnalysisRequest"
    },
    "PropertyType": {
     "type": "string",
@@ -1501,6 +1845,16 @@
      "criteria"
     ],
     "title": "RunOut"
+   },
+   "SaleMethod": {
+    "type": "string",
+    "enum": [
+     "private_treaty",
+     "auction",
+     "modern_auction",
+     "unknown"
+    ],
+    "title": "SaleMethod"
    },
    "SavedSearchIn": {
     "properties": {

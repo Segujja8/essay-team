@@ -55,7 +55,7 @@ main { padding: 20px 24px 60px; max-width: 1500px; margin: 0 auto; }
 .tile .value { font-size: 22px; font-weight: 600; margin-top: 2px; }
 label.small { white-space: nowrap; color: var(--text-primary); }
 label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
-input, select, button { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--axis);
+input, select, button, textarea { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--axis);
   background: var(--surface-1); color: var(--text-primary); }
 input[type="checkbox"] { padding: 0; width: auto; margin: 0 4px 0 0; vertical-align: -1px; }
 input { width: 120px; }
@@ -85,3 +85,4 @@ tr.clickable:hover td { background: color-mix(in srgb, var(--accent) 6%, transpa
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
 pre.explain { white-space: pre-wrap; font-family: inherit; margin: 0; }
+textarea { width: 100%; box-sizing: border-box; }

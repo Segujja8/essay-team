@@ -14,6 +14,7 @@ Validation errors return 422 in FastAPI's standard format.
 |---|---|---|
 | GET | `/health`, `/ready` | Liveness; readiness (checks the database) |
 | POST | `/api/v1/searches/run` | Run Agents 1–6 for a search and persist a ranked run |
+| POST | `/api/v1/properties/analyse` | Analyse one property you entered yourself (Agents 2–6, live data, no listing feed needed) |
 | GET | `/api/v1/runs`, `/api/v1/runs/{id}` | Runs and their ranked results |
 | GET | `/api/v1/runs/{id}/export.csv` | CSV export |
 | GET/POST | `/api/v1/saved-searches` | List / create saved searches (with scan interval and alert thresholds) |
@@ -45,6 +46,12 @@ curl -s -X POST localhost:8000/api/v1/searches/run -H 'content-type: application
               "user_inputs": {"MOCK-SYNTHTOWN-004": {"monthly_rent": 1150, "service_charge_annual": 1800}}}
 }'
 
+# One property you found yourself (unknown fields can be left out; they are reported as missing)
+curl -s -X POST localhost:8000/api/v1/properties/analyse -H 'content-type: application/json' -d '{
+  "property": {"address": "12 Example Street, Leeds", "postcode": "LS4 2BB", "property_type": "terraced",
+               "bedrooms": 3, "tenure": "freehold", "asking_price": 185000, "monthly_rent": 1100},
+  "strategy": "buy_to_let"}'
+
 # Tax
 curl -s -X POST localhost:8000/api/v1/calc/tax -H 'content-type: application/json' \
   -d '{"price": 300000, "nation": "wales", "buyer": {"additional_property": true}}'
@@ -62,3 +69,6 @@ curl -s -X POST localhost:8000/api/v1/saved-searches -H 'content-type: applicati
 
 Yield and discount filters run after analysis. Properties whose yield or discount is **unknown** are
 excluded and counted in `excluded_counts.yield_unknown` / `discount_unknown` rather than passed through.
+
+`/properties/analyse` gives the property a stable id from its address and postcode, so analysing the same
+property again (for example after a price cut) adds to its price and score history.

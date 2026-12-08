@@ -8,6 +8,7 @@ from app.agents.reporting import csv_export
 from app.api.deps import get_db, get_providers
 from app.api.schemas import (
     AnalysisRow,
+    PropertyAnalysisRequest,
     RunOut,
     SavedSearchIn,
     SavedSearchOut,
@@ -19,7 +20,7 @@ from app.core.errors import NotFoundError
 from app.db import models as m
 from app.domain.models import SearchCriteria
 from app.providers.registry import ProviderSet
-from app.services.search import run_and_save
+from app.services.search import analyse_property_and_save, run_and_save
 
 router = APIRouter(tags=["searches"])
 
@@ -31,6 +32,15 @@ def _results(db: Session, run_id: str) -> list[m.Analysis]:
 @router.post("/searches/run", response_model=SearchResponse, summary="Run an ad-hoc search and analysis")
 def run_search(req: SearchRequest, db: Session = Depends(get_db), providers: ProviderSet = Depends(get_providers)):
     run, _ = run_and_save(db, req.criteria, req.options.model_dump(), providers=providers)
+    return SearchResponse(run=RunOut.model_validate(run), results=[AnalysisRow.model_validate(a) for a in _results(db, run.id)])
+
+
+@router.post("/properties/analyse", response_model=SearchResponse,
+             summary="Analyse one property you found yourself (live data, no listing feed needed)")
+def analyse_property(req: PropertyAnalysisRequest, db: Session = Depends(get_db),
+                     providers: ProviderSet = Depends(get_providers)):
+    run, _ = analyse_property_and_save(db, req.property.model_dump(), req.strategy, req.options.model_dump(),
+                                       providers=providers)
     return SearchResponse(run=RunOut.model_validate(run), results=[AnalysisRow.model_validate(a) for a in _results(db, run.id)])
 
 

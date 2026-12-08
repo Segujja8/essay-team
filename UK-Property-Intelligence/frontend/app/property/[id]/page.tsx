@@ -96,7 +96,11 @@ export default function PropertyPage({ params }: { params: Promise<{ id: string 
           {(sc.caps_applied as string[]).map((c) => <p key={c} className="small">⚠ {c}</p>)}
         </div>
         <div className="card">
-          <h2>Rent estimate</h2>
+          <h2>Rent</h2>
+          {s.rent_status === "user_input" ? (
+            <p><strong>{gbp(s.monthly_rent)}</strong> /month used in the model <DataStatus status="user_input" /></p>
+          ) : null}
+          <h3>Market rent estimate</h3>
           <p><strong>{gbp(r.monthly_rent.value)}</strong> /month {r.low ? `(range ${gbp(r.low)} – ${gbp(r.high)})` : ""}
             {" "}<DataStatus status={r.monthly_rent.status} /></p>
           <p className="small muted">{r.n_evidence} observations · source {r.monthly_rent.source} · confidence{" "}

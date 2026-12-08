@@ -14,6 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="nav">
           <strong>UK Property Intelligence</strong>
           <Link href="/">Dashboard</Link>
+          <Link href="/analyse">Analyse a property</Link>
           <Link href="/saved">Saved searches &amp; alerts</Link>
           <Link href="/providers">Data sources</Link>
         </header>

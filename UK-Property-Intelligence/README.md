@@ -79,7 +79,8 @@ cd ../frontend && npm install && npm run dev
 curl -s -X POST localhost:8000/api/v1/searches/run -H 'content-type: application/json' \
   -d '{"criteria": {"postcode": "ZZ1 1AA", "radius_miles": 5, "max_price": 250000, "strategy": "buy_to_let"}}'
 ```
-More examples in [docs/api.md](docs/api.md).
+Or analyse a single property you found yourself, using live data: open **Analyse a property** in the
+dashboard, or `POST /api/v1/properties/analyse`. More examples in [docs/api.md](docs/api.md).
 
 ## Using real data (England & Wales)
 

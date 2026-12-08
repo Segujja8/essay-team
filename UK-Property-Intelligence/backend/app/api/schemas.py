@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from app.domain.enums import Nation, Strategy, Tenure
+from app.domain.enums import Nation, PropertyType, SaleMethod, Strategy, Tenure
 from app.domain.models import SearchCriteria
 
 
@@ -30,6 +30,42 @@ class AnalysisOptionsIn(BaseModel):
     )
     legal_packs: dict[str, str] = Field(default_factory=dict, description="provider_listing_id -> document text")
     explain: bool = True
+
+
+class ManualPropertyIn(BaseModel):
+    """A property you found yourself. Leave anything you don't know blank: it is reported as missing."""
+
+    address: str | None = Field(None, max_length=300, examples=["23 Example Street, Leeds"])
+    postcode: str = Field(min_length=5, max_length=8, examples=["LS4 2BB"])
+    nation: Nation | None = Field(None, description="Inferred from the postcode if omitted")
+    property_type: PropertyType
+    bedrooms: int | None = Field(None, ge=0, le=30)
+    bathrooms: int | None = Field(None, ge=0, le=20)
+    floor_area_sqm: float | None = Field(None, gt=0, le=5000)
+    tenure: Tenure | None = None
+    lease_years_remaining: int | None = Field(None, ge=0, le=999)
+    asking_price: int = Field(gt=0, le=100_000_000)
+    sale_method: SaleMethod | None = None
+    auction_date: date | None = None
+    url: str | None = Field(None, max_length=500)
+    epc_rating: str | None = Field(None, pattern="^[A-Ga-g]$")
+    needs_refurbishment: bool | None = None
+    description: str | None = Field(None, max_length=5000)
+    ground_rent_review: str | None = Field(None, max_length=300)
+    # Your own figures (override estimates; marked user_input)
+    monthly_rent: float | None = Field(None, gt=0)
+    refurb_cost: float | None = Field(None, ge=0)
+    post_refurb_value: float | None = Field(None, gt=0)
+    service_charge_annual: float | None = Field(None, ge=0)
+    ground_rent_annual: float | None = Field(None, ge=0)
+    lease_extension_cost: float | None = Field(None, ge=0)
+    legal_pack_text: str | None = Field(None, max_length=500_000, description="Pasted legal pack or lease text")
+
+
+class PropertyAnalysisRequest(BaseModel):
+    property: ManualPropertyIn
+    strategy: Strategy = Strategy.BUY_TO_LET
+    options: AnalysisOptionsIn = Field(default_factory=AnalysisOptionsIn)
 
 
 class SearchRequest(BaseModel):

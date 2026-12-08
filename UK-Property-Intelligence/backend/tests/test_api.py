@@ -163,3 +163,28 @@ def test_legal_pack_extraction_fallback(client):
 def test_not_found_error_shape(client):
     r = client.get("/api/v1/analyses/nope")
     assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+
+
+def test_analyse_manual_property(client):
+    body = {"property": {"address": "1 Test Street, Synthtown", "postcode": "ZZ1 1AA", "property_type": "terraced",
+                         "bedrooms": 3, "tenure": "freehold", "asking_price": 150000, "monthly_rent": 900},
+            "strategy": "buy_to_let"}
+    r = client.post("/api/v1/properties/analyse", json=body)
+    assert r.status_code == 200, r.text
+    row = r.json()["results"][0]
+    s = row["summary"]
+    assert s["provider"] == "manual" and s["asking_price"] == 150000
+    assert s["monthly_rent"] == 900 and s["rent_status"] == "user_input"
+    detail = client.get(f"/api/v1/analyses/{row['id']}").json()
+    assert "Entered manually" in str(detail["report"])
+    # same address again -> same property, so history accumulates
+    r2 = client.post("/api/v1/properties/analyse", json={**body, "property": {**body["property"], "asking_price": 140000}})
+    assert r2.json()["results"][0]["property_id"] == row["property_id"]
+    hist = client.get(f"/api/v1/properties/{row['property_id']}/history").json()
+    assert len(hist["analyses"]) == 2
+
+
+def test_analyse_manual_property_validation(client):
+    r = client.post("/api/v1/properties/analyse", json={"property": {"postcode": "ZZ1 1AA", "property_type": "flat",
+                                                                       "asking_price": -5}})
+    assert r.status_code == 422

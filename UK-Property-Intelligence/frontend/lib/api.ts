@@ -20,6 +20,7 @@ export interface Summary {
   valuation_confidence: number;
   discount_pct: number | null;
   monthly_rent: number | null;
+  rent_status?: string;
   gross_yield_pct: number | null;
   net_yield_pct: number | null;
   monthly_cash_flow: number | null;
@@ -126,7 +127,32 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return (type.includes("json") ? res.json() : res.text()) as Promise<T>;
 }
 
+export interface ManualProperty {
+  address?: string | null;
+  postcode: string;
+  property_type: string;
+  bedrooms?: number | null;
+  floor_area_sqm?: number | null;
+  tenure?: string | null;
+  lease_years_remaining?: number | null;
+  asking_price: number;
+  sale_method?: string | null;
+  epc_rating?: string | null;
+  needs_refurbishment?: boolean | null;
+  monthly_rent?: number | null;
+  refurb_cost?: number | null;
+  post_refurb_value?: number | null;
+  service_charge_annual?: number | null;
+  ground_rent_annual?: number | null;
+  legal_pack_text?: string | null;
+}
+
 export const api = {
+  analyseProperty: (property: ManualProperty, strategy: Strategy) =>
+    req<{ run: Run; results: AnalysisRow[] }>("/api/v1/properties/analyse", {
+      method: "POST",
+      body: JSON.stringify({ property, strategy }),
+    }),
   runSearch: (criteria: SearchCriteria) =>
     req<{ run: Run; results: AnalysisRow[] }>("/api/v1/searches/run", {
       method: "POST",
