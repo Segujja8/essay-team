@@ -81,7 +81,8 @@ class PropertyAnalysis:
             "value_high": v.high,
             "valuation_confidence": v.confidence,
             "discount_pct": v.discount_pct,
-            "monthly_rent": self.rent.monthly_rent.value,
+            "monthly_rent": r.monthly_rent,  # rent used in the model (user figure if supplied)
+            "rent_status": self.finance.rent.status.value if self.finance.rent else "missing",
             "gross_yield_pct": _r(r.gross_yield_pct),
             "net_yield_pct": _r(r.net_yield_pct),
             "monthly_cash_flow": _r(r.monthly_cash_flow),
@@ -187,8 +188,11 @@ class Orchestrator:
         if lst.provider_listing_id in options.legal_packs:
             legal = self.llm.extract_legal_pack(options.legal_packs[lst.provider_listing_id])
 
+        # None (not 0) when no rental source covers this nation: absence of a source is not low demand.
+        has_rent_source = any(lst.nation in p.info.coverage for p in self.providers.rent)
+        rent_count = rent.n_evidence if has_rent_source else None
         risk = self.risk.assess(
-            lst, strategy, geo, fin.realistic.monthly_rent, rent.n_evidence,
+            lst, strategy, geo, fin.realistic.monthly_rent, rent_count,
             float(valuation.fair_value.value) if valuation.fair_value.known else None, legal)
 
         cagr = None
@@ -211,8 +215,8 @@ class Orchestrator:
             pessimistic_monthly_cash_flow=p.monthly_cash_flow,
             flip_roi_pct=r.flip_roi_pct,
             finance_confidence=fin.confidence,
-            rental_evidence_count=rent.n_evidence,
-            rent_confidence=rent.monthly_rent.confidence,
+            rental_evidence_count=rent_count,
+            rent_confidence=fin.rent.confidence if fin.rent else 0.0,
             risk_score=risk.risk_score,
             risk_coverage=risk.coverage,
             hpi_cagr_pct=cagr,

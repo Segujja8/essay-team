@@ -11,13 +11,13 @@ tested against fixture responses, not yet run against the live service; run `mak
 | Source | Nations | What it gives | Access / licence | Adapter | Status |
 |---|---|---|---|---|---|
 | HM Land Registry Price Paid Data (bulk CSV) | England, Wales | Sold prices, date, postcode, type, tenure, new-build | Free download, OGL v3 with attribution | `ppd_database` via `scripts/ingest_ppd.py` | **Functional** (ingestion + PostGIS radius queries tested) |
-| HM Land Registry PPD (SPARQL) | England, Wales | Same, queried live | Public endpoint, OGL v3 | `land_registry_ppd` | Implemented, unverified |
-| UK House Price Index | All four | Monthly index by local authority/region | OGL v3 (HM Land Registry, ONS, RoS, LPS) | `ukhpi` | Implemented, unverified |
+| HM Land Registry PPD (SPARQL) | England, Wales | Same, queried live | Public endpoint, OGL v3 | `land_registry_ppd` | **Functional** (live-checked 2026-12-08). Finds sales in postcodes within 2 km via postcodes.io; each sale is placed at its postcode centroid |
+| UK House Price Index | All four | Monthly index by local authority/region | OGL v3 (HM Land Registry, ONS, RoS, LPS) | `ukhpi` | **Functional** (live-checked 2026-12-08). Published about 2 months late, so the latest published month is used |
 | ONS Postcode Directory | All four | Postcode centroids, LA codes | Free download, OGL (NI postcodes carry extra terms) | `ingest_postcode_centroids` | **Functional** |
-| postcodes.io | All four | Geocoding, nation, local authority | Free API built on ONS data | `postcodes_io` | Implemented, unverified |
+| postcodes.io | All four | Geocoding, nation, local authority | Free API built on ONS data | `postcodes_io` | **Functional** (live-checked 2026-12-08) |
 | EPC register (England & Wales) | England, Wales | Ratings, floor area (used for £/sqm) | Free registration + API key; address fields have separate copyright terms | `epc_england_wales` | Implemented, unverified (MHCLG has been migrating this service: confirm the endpoint) |
-| Environment Agency flood monitoring API | England | Whether a point lies in a flood alert/warning area | Free, OGL v3 | `ea_flood_monitoring` | Implemented, unverified. Proxy only: the long-term flood risk rating is **not** integrated and is reported as missing |
-| planning.data.gov.uk | England | Article 4 areas, conservation areas, listed buildings, flood zones | Free API, OGL v3; coverage varies by planning authority | `planning_data_gov_uk` | Implemented, unverified. Empty results are treated as **unknown** |
+| Environment Agency flood monitoring API | England | Whether a point lies in or near a flood warning area | Free, OGL v3 | `ea_flood_monitoring` | **Functional** (live-checked 2026-12-08). Flags properties in or within 50 m of a flood *warning* area; catchment-wide *alert* areas are noted but not scored. Proxy only: the long-term flood risk rating is **not** integrated and is reported as missing |
+| planning.data.gov.uk | England | Article 4 areas, conservation areas, listed buildings, flood zones | Free API, OGL v3; coverage varies by planning authority | `planning_data_gov_uk` | **Functional** (live-checked 2026-12-08). Empty results are treated as **unknown** |
 | Listings CSV (your licensed feed export) | All | Listings | Whatever licence you hold | `csv_listings` | **Functional** |
 | Rents CSV (your licensed dataset, or ONS PIPR area figures) | All | Rental evidence | Licence of the file | `csv_rents` | **Functional** |
 | Property portals / licensed aggregators | All | Live listings, rents | Commercial agreement; portal terms prohibit scraping | `licensed_listing_feed`, `licensed_rental_data` | Not implemented |

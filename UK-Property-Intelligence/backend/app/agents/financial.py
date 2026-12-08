@@ -25,6 +25,7 @@ class FinancialResult:
     analysis: FinancialAnalysis
     derived_inputs: dict[str, Any]
     confidence: float
+    rent: DataPoint | None = None  # the rent the model used, with its provenance
 
     def to_dict(self) -> dict[str, Any]:
         d = self.analysis.to_dict()
@@ -125,4 +126,4 @@ class FinancialAnalyst:
         if strategy in (Strategy.FLIP, Strategy.BRR):
             confs = [prv.confidence if prv else 0.0, refurb.confidence if refurb else 0.0]
         conf = sum(confs) / len(confs) * (1.0 if fa.complete else 0.6)
-        return FinancialResult(fa, derived, conf)
+        return FinancialResult(fa, derived, conf, monthly_rent)

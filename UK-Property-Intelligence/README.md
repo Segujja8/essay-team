@@ -42,12 +42,13 @@ across England, Wales, Scotland and Northern Ireland. Six agents work in sequenc
 | HM Land Registry Price Paid Data, bulk CSV loaded into PostGIS | `ppd_database` | Functional |
 | ONS Postcode Directory centroids | ingestion script | Functional |
 | Auction legal pack / lease text extraction (uploaded by you) | API endpoint | Functional (keyword extraction); LLM extraction optional |
-| postcodes.io, PPD SPARQL, UK HPI, EPC (E&W), EA flood monitoring, planning.data.gov.uk | various | **Implemented, not yet verified against the live services** |
+| postcodes.io, Land Registry PPD (live SPARQL), UK HPI, EA flood monitoring, planning.data.gov.uk | various | Functional (checked against the live services on 2026-12-08) |
+| EPC register (England & Wales) | `epc_england_wales` | **Implemented, not yet verified** (needs a free API key) |
 | Licensed listing feeds, licensed rental data, Registers of Scotland, NI sales, SEPA/NRW/DfI flood | stubs | **Not implemented** |
 
-"Implemented, unverified" adapters were written against the providers' published documentation and
-tested with recorded-shape fixtures, but the build environment had no access to those hosts. Run
-`make smoke` with internet access to check them. There is no public API for UK property portals and their
+The EPC adapter was written against the published documentation and tested with fixtures, but has not
+been run live because it needs an API key. Run `make smoke` after adding one. Public APIs change, so re-run
+the smoke test now and then. There is no public API for UK property portals and their
 terms prohibit scraping, so live listings need a licensed feed. Details: [docs/data-sources.md](docs/data-sources.md).
 
 ## Quick start

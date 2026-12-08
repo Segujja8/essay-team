@@ -44,22 +44,37 @@ def test_postcodes_io_parses_and_handles_404():
 
 
 def test_land_registry_sparql_parsing():
-    seen = {}
+    seen = {"queries": []}
 
     def handler(req: httpx.Request):
-        seen["query"] = req.url.params["query"]
-        return httpx.Response(200, json={"results": {"bindings": [{
-            "tx": {"value": "http://landregistry.data.gov.uk/data/ppi/transaction/ABC-123/current"},
-            "amount": {"value": "250000"}, "date": {"value": "2025-06-13"}, "postcode": {"value": "M1 1AA"},
-            "paon": {"value": "12"}, "street": {"value": "EXAMPLE STREET"}, "town": {"value": "MANCHESTER"},
-            "ptype": {"value": "terraced"}, "estate": {"value": "freehold"}, "newbuild": {"value": "false"}}]}})
+        if req.url.host == "api.postcodes.io":
+            seen["radius"] = req.url.params["radius"]
+            return httpx.Response(200, json={"status": 200, "result": [
+                {"postcode": "M1 1AA", "latitude": 53.48, "longitude": -2.237},
+                {"postcode": "M1 1AB", "latitude": 53.481, "longitude": -2.238},
+                {"postcode": 'M1" } DROP', "latitude": 53.4, "longitude": -2.2},  # malformed: never queried
+            ]})
+        seen["queries"].append(req.url.params["query"])
+        tx = {"tx": {"value": "http://landregistry.data.gov.uk/data/ppi/transaction/ABC-123/current"},
+              "amount": {"value": "250000"}, "date": {"value": "2025-06-13"}, "postcode": {"value": "M1 1AB"},
+              "paon": {"value": "12"}, "street": {"value": "EXAMPLE STREET"}, "town": {"value": "MANCHESTER"},
+              "ptype": {"value": "terraced"}, "estate": {"value": "freehold"}, "newbuild": {"value": "false"}}
+        return httpx.Response(200, json={"results": {"bindings": [tx, tx]}})
 
     p = LandRegistryPpdSparqlProvider(transport=transport(handler))
-    txs = p.sold_near(postcode="M1 1AA", location=None, radius_miles=1, since=date(2024, 1, 1))
-    assert '"M1 "' in seen["query"] and "2024-01-01" in seen["query"]
-    assert txs[0].price == 250000 and txs[0].property_type == PropertyType.TERRACED
-    assert txs[0].tenure == Tenure.FREEHOLD and txs[0].floor_area_sqm is None
-    # injection-safe: malformed outward code yields no query
+    loc = GeoPoint(lat=53.48, lon=-2.237)
+    txs = p.sold_near(postcode="M1 1AA", location=loc, radius_miles=5, since=date(2024, 1, 1))
+    q = seen["queries"][0]
+    assert '"M1 1AA" "M1 1AB"' in q and "DROP" not in q and "2024-01-01" in q
+    assert seen["radius"] == "2000"  # capped at the postcodes.io maximum
+    assert len(txs) == 1  # duplicate bindings collapsed
+    t = txs[0]
+    assert t.transaction_id == "ABC-123" and t.price == 250000 and t.property_type == PropertyType.TERRACED
+    assert t.tenure == Tenure.FREEHOLD and t.floor_area_sqm is None and t.location.lat == 53.481
+    # second call with the same radius reuses the cached postcode list
+    p.sold_near(postcode="M1 1AA", location=loc, radius_miles=5, since=date(2024, 1, 1))
+    assert len(seen["queries"]) == 2
+    # malformed subject postcode yields no query
     assert p.sold_near(postcode='M1" } DROP', location=None, radius_miles=1, since=date(2024, 1, 1)) == []
 
 
@@ -70,19 +85,32 @@ def test_ukhpi_adjust():
         month = req.url.path.split("/month/")[1].removesuffix(".json")
         if month in idx:
             return httpx.Response(200, json={"result": {"primaryTopic": {"housePriceIndex": idx[month]}}})
-        return httpx.Response(404)
+        return httpx.Response(200, json={"result": {"primaryTopic": "elda:missingEndpoint"}})
 
     p = UkHpiProvider(transport=transport(handler))
     assert p.adjust(200_000, "manchester", date(2024, 1, 15), date(2026, 1, 3)) == pytest.approx(220_000)
     assert p.index("manchester", date(2020, 1, 1)) is None
+    # latest months are not yet published: fall back to the most recent published month
+    assert p.adjust(200_000, "manchester", date(2024, 1, 15), date(2026, 3, 8)) == pytest.approx(220_000)
+    # nothing published within the look-back window -> no adjustment
+    idx.pop("2026-01")
+    p._cache.clear()
+    assert p.adjust(200_000, "manchester", date(2024, 1, 15), date(2026, 3, 8)) is None
 
 
-def test_ea_flood_has_no_long_term_rating():
+def test_ea_flood_separates_warning_from_alert_areas():
+    items = {"items": [{"notation": "123WAF961", "label": "River Example catchment"}]}
+
     def handler(req):
-        return httpx.Response(200, json={"items": [{"label": "River Example at Testville"}]})
+        return httpx.Response(200, json=items)
 
-    fa = EnvironmentAgencyFloodProvider(transport=transport(handler)).assess(GeoPoint(lat=53.4, lon=-2.2))
-    assert fa.in_warning_area is True and fa.long_term_risk is None
+    p = EnvironmentAgencyFloodProvider(transport=transport(handler))
+    fa = p.assess(GeoPoint(lat=53.4, lon=-2.2))
+    assert fa.in_warning_area is False and fa.long_term_risk is None  # catchment-wide alert area only
+    assert "ALERT" in fa.detail
+    items["items"].append({"notation": "123FWF737", "label": "River Example at Testville"})
+    fa = p.assess(GeoPoint(lat=53.4, lon=-2.2))
+    assert fa.in_warning_area is True and "Testville" in fa.detail
 
 
 def test_planning_data_parsing_and_incomplete_coverage():

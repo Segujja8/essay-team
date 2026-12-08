@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from enum import StrEnum
 
 from app.domain.enums import Nation, PropertyType
@@ -128,17 +128,33 @@ class HpiProvider(Provider):
     def index(self, region: str, month: date) -> float | None:
         """House price index value for a region/LA and month (first day of month)."""
 
+    #: The UK HPI is published roughly two months after the month it covers, so the latest
+    #: months are often missing. Look back this many months for the nearest published value.
+    max_lookback_months = 6
+
+    def index_at_or_before(self, region: str, month: date) -> tuple[date, float] | None:
+        m = month.replace(day=1)
+        for _ in range(self.max_lookback_months + 1):
+            v = self.index(region, m)
+            if v is not None:
+                return m, v
+            m = (m.replace(day=1) - timedelta(days=1)).replace(day=1)
+        return None
+
     def adjust(self, price: float, region: str, from_date: date, to_date: date) -> float | None:
-        a = self.index(region, from_date.replace(day=1))
-        b = self.index(region, to_date.replace(day=1))
-        if a is None or b is None or a <= 0:
+        a = self.index_at_or_before(region, from_date)
+        b = self.index_at_or_before(region, to_date)
+        if a is None or b is None or a[1] <= 0:
             return None
-        return price * b / a
+        return price * b[1] / a[1]
 
     def annual_growth_pct(self, region: str, to_date: date, years: int = 5) -> float | None:
-        end = to_date.replace(day=1)
-        start = end.replace(year=end.year - years)
-        a, b = self.index(region, start), self.index(region, end)
-        if a is None or b is None or a <= 0:
+        b = self.index_at_or_before(region, to_date)
+        if b is None:
             return None
-        return ((b / a) ** (1 / years) - 1) * 100
+        end = b[0]
+        a = self.index(region, end.replace(year=end.year - years))
+        if a is None or a <= 0:
+            return None
+        b_val = b[1]
+        return ((b_val / a) ** (1 / years) - 1) * 100

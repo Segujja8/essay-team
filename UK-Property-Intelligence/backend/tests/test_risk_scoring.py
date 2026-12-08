@@ -152,3 +152,9 @@ def test_unknown_weight_component_rejected():
     with pytest.raises(ValidationFailed):
         weights_for(Strategy.FLIP, load_scoring_config(), {"vibes": 10})
     _ = date
+
+
+def test_no_rent_source_means_unknown_demand_not_high_risk():
+    ra = PropertyRiskAnalyst(ProviderSet()).assess(make_listing(), Strategy.BUY_TO_LET, None, None, None, None)
+    item = next(i for i in ra.items if i.check == "rental_demand")
+    assert item.severity == RiskSeverity.UNKNOWN and item.status == DataStatus.MISSING

@@ -97,7 +97,7 @@ class PropertyRiskAnalyst:
         strategy: Strategy,
         geo: GeocodeResult | None,
         monthly_rent: float | None,
-        rent_evidence_count: int,
+        rent_evidence_count: int | None,
         fair_value: float | None,
         legal_pack: ExtractionResult | None = None,
     ) -> RiskAssessment:
@@ -221,8 +221,14 @@ class PropertyRiskAnalyst:
         items.extend(self._planning(listing, strategy))
 
         # ---- rental demand (proxy)
-        if strategy in (Strategy.BUY_TO_LET, Strategy.HMO, Strategy.BRR):
-            n = rent_evidence_count
+        n = rent_evidence_count
+        if strategy not in (Strategy.BUY_TO_LET, Strategy.HMO, Strategy.BRR):
+            pass
+        elif n is None:
+            items.append(RiskItem("rental_demand", "Rental demand unknown", RiskSeverity.UNKNOWN, DataStatus.MISSING,
+                                  "No rental data source covers this area, so local letting demand was not checked.",
+                                  "none", "Speak to local letting agents or add a rental data source."))
+        else:
             sev = RiskSeverity.HIGH if n < 5 else RiskSeverity.MEDIUM if n < 12 else None
             items.append(RiskItem("rental_demand", f"Rental evidence: {n} comparable lets nearby", sev,
                                   st(DataStatus.ESTIMATED),

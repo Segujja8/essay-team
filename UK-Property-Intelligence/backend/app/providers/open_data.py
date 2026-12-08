@@ -1,10 +1,11 @@
 """Adapters for open UK government data services.
 
-Status: these adapters are written against the services' published documentation and are
-unit-tested against recorded/fixture responses. They have NOT been verified against the
-live services from the development environment (outbound access was unavailable), so they
-are marked ``IMPLEMENTED_UNVERIFIED``. Run ``scripts/smoke_test_providers.py`` with network
-access to verify them before relying on them.
+Status (live check on 2026-12-08 with ``scripts/smoke_test_providers.py`` and a full pipeline run
+for Leeds postcodes): postcodes.io, Land Registry PPD (SPARQL), UK HPI, EA flood monitoring and
+planning.data.gov.uk worked against the live services and are marked ``FUNCTIONAL``. The EPC
+adapter needs an API key and has not been checked live, so it stays ``IMPLEMENTED_UNVERIFIED``.
+Unit tests use fixture responses shaped like the live ones. Re-run the smoke test periodically:
+public APIs change.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import httpx
 from app.core.config import get_settings
 from app.core.errors import ProviderNotConfigured
 from app.domain.enums import Nation, PropertyType, Tenure
-from app.domain.geo import normalise_postcode, postcode_outward
+from app.domain.geo import normalise_postcode
 from app.domain.models import EpcRecord, FloodAssessment, GeoPoint, PlanningConstraint, SoldTransaction
 from app.providers.base import (
     Capability,
@@ -54,7 +55,7 @@ class PostcodesIoGeocoder(Geocoder):
         key="postcodes_io",
         name="postcodes.io (ONS Postcode Directory)",
         capabilities=(Capability.GEOCODE,),
-        status=IntegrationStatus.IMPLEMENTED_UNVERIFIED,
+        status=IntegrationStatus.FUNCTIONAL,
         coverage=(E, W, S, NI),
         licence="postcodes.io is MIT; underlying ONS data OGL v3 (NI postcode data has additional terms)",
         homepage="https://postcodes.io",
@@ -85,6 +86,18 @@ class PostcodesIoGeocoder(Geocoder):
             extra={"lsoa": r.get("lsoa"), "codes": r.get("codes", {})},
         )
 
+    MAX_RADIUS_M = 2000  # postcodes.io limit for reverse lookups
+    MAX_LIMIT = 100
+
+    def nearby_postcodes(self, location: GeoPoint, radius_m: float) -> list[tuple[str, GeoPoint]]:
+        """Postcodes (with centroids) within ``radius_m`` of a point, nearest first (max 2 km, 100 results)."""
+        data = self.http.get_json(f"{self.base}/postcodes", params={
+            "lon": location.lon, "lat": location.lat,
+            "radius": int(min(radius_m, self.MAX_RADIUS_M)), "limit": self.MAX_LIMIT,
+        })
+        return [(r["postcode"], GeoPoint(lat=r["latitude"], lon=r["longitude"]))
+                for r in (data.get("result") or []) if r.get("latitude") is not None]
+
 
 # --------------------------------------------------------------------------- HM Land Registry
 _PPD_TYPE = {
@@ -99,16 +112,17 @@ _PPD_TYPE = {
 class LandRegistryPpdSparqlProvider(SoldPriceProvider):
     """HM Land Registry Price Paid Data via the public SPARQL endpoint (England & Wales).
 
-    PPD has no coordinates, floor areas or bedroom counts. Radius filtering therefore falls
-    back to the postcode district; floor area must be joined from the EPC register. For
-    production volumes prefer the bulk CSV loader (``app.services.ingest``) + PostGIS.
+    PPD has no coordinates, floor areas or bedroom counts. Nearby postcodes (and their centroids)
+    come from postcodes.io, which caps the search at 2 km / 100 postcodes; each sale is located at
+    its postcode centroid. Floor area must be joined from the EPC register. For production
+    volumes and wider radii prefer the bulk CSV loader (``app.services.ingest``) + PostGIS.
     """
 
     info = ProviderInfo(
         key="land_registry_ppd",
         name="HM Land Registry Price Paid Data (SPARQL)",
         capabilities=(Capability.SOLD,),
-        status=IntegrationStatus.IMPLEMENTED_UNVERIFIED,
+        status=IntegrationStatus.FUNCTIONAL,
         coverage=(E, W),
         licence=OGL + "; contains HM Land Registry data © Crown copyright and database right",
         homepage="https://landregistry.data.gov.uk/app/qonsole",
@@ -120,59 +134,99 @@ PREFIX lrppi: <http://landregistry.data.gov.uk/def/ppi/>
 PREFIX lrcommon: <http://landregistry.data.gov.uk/def/common/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?tx ?amount ?date ?postcode ?paon ?saon ?street ?town ?ptype ?estate ?newbuild WHERE {
-  ?tx lrppi:pricePaid ?amount ;
+  VALUES ?postcode { %(postcodes)s }
+  ?addr lrcommon:postcode ?postcode .
+  ?tx lrppi:propertyAddress ?addr ;
+      lrppi:pricePaid ?amount ;
       lrppi:transactionDate ?date ;
-      lrppi:propertyAddress ?addr ;
       lrppi:propertyType ?ptypeUri ;
       lrppi:estateType ?estateUri ;
       lrppi:newBuild ?newbuild ;
       lrppi:transactionCategory <http://landregistry.data.gov.uk/def/ppi/standardPricePaidTransaction> .
-  ?addr lrcommon:postcode ?postcode .
   OPTIONAL { ?addr lrcommon:paon ?paon }
   OPTIONAL { ?addr lrcommon:saon ?saon }
   OPTIONAL { ?addr lrcommon:street ?street }
   OPTIONAL { ?addr lrcommon:town ?town }
   BIND(STRAFTER(STR(?ptypeUri), "common/") AS ?ptype)
   BIND(STRAFTER(STR(?estateUri), "common/") AS ?estate)
-  FILTER(STRSTARTS(?postcode, "%(outward)s "))
   FILTER(?date >= "%(since)s"^^xsd:date)
 }
 ORDER BY DESC(?date)
 LIMIT %(limit)d
 """
+    BATCH = 50  # postcodes per query; exact-postcode lookups are indexed and fast
+    _POSTCODE_RE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}")
 
-    def __init__(self, transport: httpx.BaseTransport | None = None, limit: int = 500) -> None:
+    def __init__(self, transport: httpx.BaseTransport | None = None, limit: int = 500,
+                 geocoder: PostcodesIoGeocoder | None = None) -> None:
         self.url = get_settings().land_registry_sparql_url
         self.http = PoliteClient(self.info.key, transport=transport, headers={"Accept": "application/sparql-results+json"})
+        self.geocoder = geocoder or PostcodesIoGeocoder(transport=transport)
         self.limit = limit
+        self._nearby_cache: dict[tuple, list[tuple[str, GeoPoint]]] = {}
+
+    def _postcodes_near(self, postcode: str, location: GeoPoint | None, radius_miles: float) -> list[tuple[str, GeoPoint | None]]:
+        if location is None:
+            g = self.geocoder.geocode(postcode)
+            if g is None:
+                return [(postcode, None)]
+            location = g.location
+        key = (round(location.lat, 5), round(location.lon, 5), round(radius_miles, 2))
+        if key not in self._nearby_cache:
+            self._nearby_cache[key] = self.geocoder.nearby_postcodes(location, radius_miles * 1609.344)
+        found = list(self._nearby_cache[key])
+        if postcode not in {p for p, _ in found}:
+            found.insert(0, (postcode, location))
+        return found
 
     def sold_near(self, *, postcode, location, radius_miles, since, property_types=None) -> list[SoldTransaction]:
-        outward = postcode_outward(postcode)
-        if not re.fullmatch(r"[A-Z]{1,2}[0-9][A-Z0-9]?", outward):
+        """Sales in postcodes whose centroid lies within the radius (capped at 2 km by postcodes.io)."""
+        postcode = normalise_postcode(postcode)
+        if not self._POSTCODE_RE.fullmatch(postcode):
             return []
-        q = self.QUERY % {"outward": outward, "since": since.isoformat(), "limit": self.limit}
-        data = self.http.get_json(self.url, params={"query": q})
+        nearby = [(p, loc) for p, loc in self._postcodes_near(postcode, location, radius_miles)
+                  if self._POSTCODE_RE.fullmatch(p)]  # only well-formed postcodes reach the query
+        centroid = dict(nearby)
         now = _now()
-        out = []
-        for b in data.get("results", {}).get("bindings", []):
-            v = {k: b[k]["value"] for k in b}
-            ptype = _PPD_TYPE.get(v.get("ptype", ""), PropertyType.OTHER)
-            if property_types and ptype not in property_types:
-                continue
-            addr = ", ".join(x for x in [v.get("saon"), v.get("paon"), v.get("street"), v.get("town")] if x)
-            out.append(SoldTransaction(
-                source=self.info.key,
-                transaction_id=v["tx"].rsplit("/", 1)[-1],
-                price=int(float(v["amount"])),
-                date=date.fromisoformat(v["date"][:10]),
-                postcode=v["postcode"],
-                address=addr,
-                property_type=ptype,
-                tenure=Tenure.FREEHOLD if v.get("estate") == "freehold" else Tenure.LEASEHOLD,
-                new_build=v.get("newbuild") == "true",
-                retrieved_at=now,
-            ))
+        out: list[SoldTransaction] = []
+        seen: set[str] = set()
+        for i in range(0, len(nearby), self.BATCH):
+            values = " ".join(f'"{p}"' for p, _ in nearby[i:i + self.BATCH])
+            q = self.QUERY % {"postcodes": values, "since": since.isoformat(), "limit": self.limit}
+            data = self.http.get_json(self.url, params={"query": q})
+            for b in data.get("results", {}).get("bindings", []):
+                v = {k: b[k]["value"] for k in b}
+                tx_id = _transaction_id(v["tx"])
+                if tx_id in seen:
+                    continue
+                seen.add(tx_id)
+                ptype = _PPD_TYPE.get(v.get("ptype", ""), PropertyType.OTHER)
+                if property_types and ptype not in property_types:
+                    continue
+                addr = ", ".join(x for x in [v.get("saon"), v.get("paon"), v.get("street"), v.get("town")] if x)
+                out.append(SoldTransaction(
+                    source=self.info.key,
+                    transaction_id=tx_id,
+                    price=int(float(v["amount"])),
+                    date=date.fromisoformat(v["date"][:10]),
+                    postcode=v["postcode"],
+                    address=addr,
+                    property_type=ptype,
+                    tenure=Tenure.FREEHOLD if v.get("estate") == "freehold" else Tenure.LEASEHOLD,
+                    new_build=v.get("newbuild") == "true",
+                    location=centroid.get(v["postcode"]),  # postcode centroid, not the exact building
+                    retrieved_at=now,
+                ))
+        out.sort(key=lambda t: t.date, reverse=True)
         return out
+
+
+def _transaction_id(uri: str) -> str:
+    """'.../transaction/<ID>/current' -> '<ID>'."""
+    parts = [p for p in uri.split("/") if p]
+    if parts and parts[-1] == "current":
+        parts = parts[:-1]
+    return parts[-1] if parts else uri
 
 
 class UkHpiProvider(HpiProvider):
@@ -186,7 +240,7 @@ class UkHpiProvider(HpiProvider):
         key="ukhpi",
         name="UK House Price Index (HM Land Registry / ONS)",
         capabilities=(Capability.HPI,),
-        status=IntegrationStatus.IMPLEMENTED_UNVERIFIED,
+        status=IntegrationStatus.FUNCTIONAL,
         coverage=(E, W, S, NI),
         licence=OGL,
         homepage="https://landregistry.data.gov.uk/app/ukhpi",
@@ -202,8 +256,9 @@ class UkHpiProvider(HpiProvider):
         if key not in self._cache:
             try:
                 data = self.http.get_json(f"{self.base}/{region}/month/{key[1]}.json")
-                topic = data.get("result", {}).get("primaryTopic", {})
-                val = topic.get("housePriceIndex")
+                topic = data.get("result", {}).get("primaryTopic")
+                # unpublished months come back as 200 with primaryTopic "elda:missingEndpoint"
+                val = topic.get("housePriceIndex") if isinstance(topic, dict) else None
                 self._cache[key] = float(val) if val is not None else None
             except Exception:
                 self._cache[key] = None
@@ -274,7 +329,7 @@ class EnvironmentAgencyFloodProvider(FloodProvider):
         key="ea_flood_monitoring",
         name="Environment Agency flood monitoring (flood areas)",
         capabilities=(Capability.FLOOD,),
-        status=IntegrationStatus.IMPLEMENTED_UNVERIFIED,
+        status=IntegrationStatus.FUNCTIONAL,
         coverage=(E,),
         licence=OGL,
         homepage="https://environment.data.gov.uk/flood-monitoring/doc/reference",
@@ -285,16 +340,28 @@ class EnvironmentAgencyFloodProvider(FloodProvider):
         self.base = get_settings().ea_flood_url.rstrip("/")
         self.http = PoliteClient(self.info.key, transport=transport)
 
+    # Flood ALERT areas (notation contains "WA") cover whole catchments, so being inside one says
+    # little. Flood WARNING areas ("FW") are drawn around specific properties expected to flood.
+    SEARCH_KM = 0.05  # postcode centroids are approximate, so look 50 m around the point
+
     def assess(self, location: GeoPoint) -> FloodAssessment:
         data = self.http.get_json(f"{self.base}/id/floodAreas",
-                                  params={"lat": location.lat, "long": location.lon, "dist": 0.1})
+                                  params={"lat": location.lat, "long": location.lon, "dist": self.SEARCH_KM})
         items = data.get("items", [])
-        names = ", ".join(i.get("label", "") for i in items[:3])
+        warning = [i for i in items if "FW" in (i.get("notation") or "")]
+        alert = [i for i in items if i not in warning]
+        if warning:
+            detail = "In or within 50 m of an EA flood WARNING area: " + ", ".join(i.get("label", "") for i in warning[:3])
+        elif alert:
+            detail = ("Not near an EA flood warning area. Inside catchment-wide flood ALERT area(s) only ("
+                      + ", ".join(i.get("label", "") for i in alert[:3]) + "), which says little about this property.")
+        else:
+            detail = "Not within an EA flood alert or warning area"
         return FloodAssessment(
             source=self.info.key,
-            in_warning_area=bool(items),
+            in_warning_area=bool(warning),
             long_term_risk=None,
-            detail=f"Within EA flood area(s): {names}" if items else "Not within an EA flood alert/warning area",
+            detail=detail,
             retrieved_at=_now(),
         )
 
@@ -321,7 +388,7 @@ class PlanningDataProvider(PlanningProvider):
         key="planning_data_gov_uk",
         name="Planning Data (MHCLG) - Article 4, conservation areas, listed buildings",
         capabilities=(Capability.PLANNING,),
-        status=IntegrationStatus.IMPLEMENTED_UNVERIFIED,
+        status=IntegrationStatus.FUNCTIONAL,
         coverage=(E,),
         licence=OGL,
         homepage="https://www.planning.data.gov.uk",

@@ -144,7 +144,8 @@ def test_providers_catalogue_is_honest(client):
     assert cat["mock"]["synthetic"] is True
     assert cat["licensed_listing_feed"]["status"] == "not_implemented"
     assert cat["registers_of_scotland"]["status"] == "not_implemented"
-    assert cat["land_registry_ppd"]["status"] == "implemented_unverified"
+    assert cat["land_registry_ppd"]["status"] == "functional"
+    assert cat["epc_england_wales"]["status"] == "implemented_unverified"
     assert cat["ppd_database"]["status"] == "functional"
 
 
