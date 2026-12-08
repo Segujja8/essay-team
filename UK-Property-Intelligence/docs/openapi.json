@@ -1,0 +1,2021 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "UK Property Intelligence API",
+  "description": "Discover, analyse and rank UK residential property investment opportunities. Every important value carries its source, retrieval time, status and confidence. Not financial, legal or tax advice.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ready": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Ready",
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/searches/run": {
+   "post": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Run an ad-hoc search and analysis",
+    "operationId": "run_search_api_v1_searches_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runs": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "List Runs",
+    "operationId": "list_runs_api_v1_runs_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunOut"
+         },
+         "title": "Response List Runs Api V1 Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runs/{run_id}": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Get Run",
+    "operationId": "get_run_api_v1_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runs/{run_id}/export.csv": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "CSV export of a run's ranked results",
+    "operationId": "export_run_api_v1_runs__run_id__export_csv_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/saved-searches": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "List Saved Searches",
+    "operationId": "list_saved_searches_api_v1_saved_searches_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SavedSearchOut"
+         },
+         "type": "array",
+         "title": "Response List Saved Searches Api V1 Saved Searches Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Create Saved Search",
+    "operationId": "create_saved_search_api_v1_saved_searches_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SavedSearchIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SavedSearchOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/saved-searches/{sid}": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Get Saved Search",
+    "operationId": "get_saved_search_api_v1_saved_searches__sid__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SavedSearchOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Update Saved Search",
+    "operationId": "update_saved_search_api_v1_saved_searches__sid__patch",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SavedSearchPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SavedSearchOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Delete Saved Search",
+    "operationId": "delete_saved_search_api_v1_saved_searches__sid__delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/saved-searches/{sid}/run": {
+   "post": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Run a saved search now (sync) or enqueue it (background=true)",
+    "operationId": "run_saved_search_api_v1_saved_searches__sid__run_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "background",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Background"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/saved-searches/{sid}/runs": {
+   "get": {
+    "tags": [
+     "searches"
+    ],
+    "summary": "Saved Search Runs",
+    "operationId": "saved_search_runs_api_v1_saved_searches__sid__runs_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunOut"
+         },
+         "title": "Response Saved Search Runs Api V1 Saved Searches  Sid  Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/analyses": {
+   "get": {
+    "tags": [
+     "analyses"
+    ],
+    "summary": "Ranked dashboard rows",
+    "operationId": "list_analyses_api_v1_analyses_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "strategy",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Strategy"
+      }
+     },
+     {
+      "name": "min_score",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Score"
+      }
+     },
+     {
+      "name": "min_confidence",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Confidence"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "score",
+        "confidence",
+        "discount",
+        "yield",
+        "cash_flow",
+        "price"
+       ],
+       "type": "string",
+       "default": "score",
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AnalysisRow"
+         },
+         "title": "Response List Analyses Api V1 Analyses Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/analyses/{aid}": {
+   "get": {
+    "tags": [
+     "analyses"
+    ],
+    "summary": "Full property investment report (JSON)",
+    "operationId": "get_analysis_api_v1_analyses__aid__get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/analyses/{aid}/report.md": {
+   "get": {
+    "tags": [
+     "analyses"
+    ],
+    "summary": "Property report (Markdown)",
+    "operationId": "get_analysis_markdown_api_v1_analyses__aid__report_md_get",
+    "parameters": [
+     {
+      "name": "aid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Aid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/properties/{pid}/history": {
+   "get": {
+    "tags": [
+     "analyses"
+    ],
+    "summary": "Price and score history for a property",
+    "operationId": "property_history_api_v1_properties__pid__history_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/alerts": {
+   "get": {
+    "tags": [
+     "analyses",
+     "alerts"
+    ],
+    "summary": "List Alerts",
+    "operationId": "list_alerts_api_v1_alerts_get",
+    "parameters": [
+     {
+      "name": "unread_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Unread Only"
+      }
+     },
+     {
+      "name": "saved_search_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Saved Search Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AlertOut"
+         },
+         "title": "Response List Alerts Api V1 Alerts Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/alerts/{alert_id}/read": {
+   "post": {
+    "tags": [
+     "analyses",
+     "alerts"
+    ],
+    "summary": "Mark Alert Read",
+    "operationId": "mark_alert_read_api_v1_alerts__alert_id__read_post",
+    "parameters": [
+     {
+      "name": "alert_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Alert Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlertOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/calc/finance": {
+   "post": {
+    "tags": [
+     "tools"
+    ],
+    "summary": "Run the three-scenario financial model on your own inputs",
+    "operationId": "calc_finance_api_v1_calc_finance_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FinanceCalcIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/calc/tax": {
+   "post": {
+    "tags": [
+     "tools"
+    ],
+    "summary": "SDLT / LBTT / LTT calculator",
+    "operationId": "calc_tax_api_v1_calc_tax_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TaxCalcIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/providers": {
+   "get": {
+    "tags": [
+     "tools"
+    ],
+    "summary": "Data provider catalogue with honest integration status",
+    "operationId": "providers_api_v1_providers_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/config": {
+   "get": {
+    "tags": [
+     "tools"
+    ],
+    "summary": "Active scoring, cost and tax configuration",
+    "operationId": "config_api_v1_config_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/legal-pack/extract": {
+   "post": {
+    "tags": [
+     "tools"
+    ],
+    "summary": "Extract facts from an auction legal pack or lease text",
+    "operationId": "extract_legal_pack_api_v1_documents_legal_pack_extract_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LegalPackIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AlertOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "saved_search_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Saved Search Id"
+     },
+     "listing_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Listing Id"
+     },
+     "analysis_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Analysis Id"
+     },
+     "alert_type": {
+      "type": "string",
+      "title": "Alert Type"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "read_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "saved_search_id",
+     "listing_id",
+     "analysis_id",
+     "alert_type",
+     "message",
+     "created_at",
+     "read_at"
+    ],
+    "title": "AlertOut"
+   },
+   "AnalysisOptionsIn": {
+    "properties": {
+     "buyer": {
+      "$ref": "#/components/schemas/BuyerIn"
+     },
+     "cost_overrides": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Cost Overrides",
+      "description": "Same structure as config/cost_assumptions.yaml"
+     },
+     "weight_override": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weight Override",
+      "description": "Scoring weights by component"
+     },
+     "user_inputs": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "type": "object"
+      },
+      "type": "object",
+      "title": "User Inputs",
+      "description": "Per provider_listing_id: monthly_rent, refurb_cost, post_refurb_value, service_charge_annual, ground_rent_annual, lease_extension_cost"
+     },
+     "legal_packs": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Legal Packs",
+      "description": "provider_listing_id -> document text"
+     },
+     "explain": {
+      "type": "boolean",
+      "title": "Explain",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "AnalysisOptionsIn"
+   },
+   "AnalysisRow": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id"
+     },
+     "property_id": {
+      "type": "string",
+      "title": "Property Id"
+     },
+     "rank": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rank"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "summary": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Summary"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "run_id",
+     "property_id",
+     "rank",
+     "created_at",
+     "summary"
+    ],
+    "title": "AnalysisRow"
+   },
+   "BuyerIn": {
+    "properties": {
+     "additional_property": {
+      "type": "boolean",
+      "title": "Additional Property",
+      "default": true
+     },
+     "first_time_buyer": {
+      "type": "boolean",
+      "title": "First Time Buyer",
+      "default": false
+     },
+     "non_uk_resident": {
+      "type": "boolean",
+      "title": "Non Uk Resident",
+      "default": false
+     },
+     "company": {
+      "type": "boolean",
+      "title": "Company",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "BuyerIn"
+   },
+   "FinanceCalcIn": {
+    "properties": {
+     "purchase_price": {
+      "type": "integer",
+      "exclusiveMinimum": 0.0,
+      "title": "Purchase Price"
+     },
+     "nation": {
+      "$ref": "#/components/schemas/Nation"
+     },
+     "strategy": {
+      "$ref": "#/components/schemas/Strategy",
+      "default": "buy_to_let"
+     },
+     "tenure": {
+      "$ref": "#/components/schemas/Tenure",
+      "default": "freehold"
+     },
+     "buyer": {
+      "$ref": "#/components/schemas/BuyerIn"
+     },
+     "is_auction": {
+      "type": "boolean",
+      "title": "Is Auction",
+      "default": false
+     },
+     "monthly_rent": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Monthly Rent"
+     },
+     "service_charge_annual": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Service Charge Annual"
+     },
+     "ground_rent_annual": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ground Rent Annual"
+     },
+     "refurb_cost": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Refurb Cost"
+     },
+     "lease_extension_cost": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lease Extension Cost"
+     },
+     "post_refurb_value": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Post Refurb Value"
+     },
+     "hmo_rooms": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hmo Rooms"
+     },
+     "selective_licensing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selective Licensing"
+     },
+     "completion_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completion Date"
+     },
+     "overrides": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Overrides"
+     }
+    },
+    "type": "object",
+    "required": [
+     "purchase_price",
+     "nation"
+    ],
+    "title": "FinanceCalcIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "LegalPackIn": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 2000000,
+      "minLength": 1,
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "LegalPackIn"
+   },
+   "Nation": {
+    "type": "string",
+    "enum": [
+     "england",
+     "wales",
+     "scotland",
+     "northern_ireland"
+    ],
+    "title": "Nation"
+   },
+   "PropertyType": {
+    "type": "string",
+    "enum": [
+     "detached",
+     "semi_detached",
+     "terraced",
+     "flat",
+     "bungalow",
+     "maisonette",
+     "other"
+    ],
+    "title": "PropertyType"
+   },
+   "RunOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "saved_search_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Saved Search Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "n_results": {
+      "type": "integer",
+      "title": "N Results"
+     },
+     "excluded_counts": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Excluded Counts"
+     },
+     "provider_errors": {
+      "items": {},
+      "type": "array",
+      "title": "Provider Errors"
+     },
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic"
+     },
+     "criteria": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Criteria"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "saved_search_id",
+     "status",
+     "started_at",
+     "finished_at",
+     "n_results",
+     "excluded_counts",
+     "provider_errors",
+     "synthetic",
+     "criteria"
+    ],
+    "title": "RunOut"
+   },
+   "SavedSearchIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "criteria": {
+      "$ref": "#/components/schemas/SearchCriteria"
+     },
+     "options": {
+      "$ref": "#/components/schemas/AnalysisOptionsIn"
+     },
+     "interval_minutes": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 15.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Minutes",
+      "description": "Scheduled scan interval; null = manual"
+     },
+     "alert_min_score": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Score"
+     },
+     "alert_min_price_drop_pct": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Price Drop Pct"
+     },
+     "active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "criteria"
+    ],
+    "title": "SavedSearchIn"
+   },
+   "SavedSearchOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "criteria": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Criteria"
+     },
+     "options": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Options"
+     },
+     "interval_minutes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Minutes"
+     },
+     "alert_min_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Score"
+     },
+     "alert_min_price_drop_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Price Drop Pct"
+     },
+     "active": {
+      "type": "boolean",
+      "title": "Active"
+     },
+     "last_run_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Run At"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "criteria",
+     "options",
+     "interval_minutes",
+     "alert_min_score",
+     "alert_min_price_drop_pct",
+     "active",
+     "last_run_at",
+     "created_at"
+    ],
+    "title": "SavedSearchOut"
+   },
+   "SavedSearchPatch": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "criteria": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SearchCriteria"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "options": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AnalysisOptionsIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "interval_minutes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Interval Minutes"
+     },
+     "alert_min_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Score"
+     },
+     "alert_min_price_drop_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alert Min Price Drop Pct"
+     },
+     "active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Active"
+     }
+    },
+    "type": "object",
+    "title": "SavedSearchPatch"
+   },
+   "SearchCriteria": {
+    "properties": {
+     "min_price": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Price"
+     },
+     "max_price": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Price"
+     },
+     "postcode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Postcode"
+     },
+     "location_text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location Text"
+     },
+     "radius_miles": {
+      "type": "number",
+      "maximum": 50.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Radius Miles",
+      "default": 3.0
+     },
+     "property_types": {
+      "items": {
+       "$ref": "#/components/schemas/PropertyType"
+      },
+      "type": "array",
+      "title": "Property Types"
+     },
+     "min_bedrooms": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Bedrooms"
+     },
+     "max_bedrooms": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Bedrooms"
+     },
+     "tenures": {
+      "items": {
+       "$ref": "#/components/schemas/Tenure"
+      },
+      "type": "array",
+      "title": "Tenures"
+     },
+     "min_gross_yield_pct": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Gross Yield Pct"
+     },
+     "min_discount_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Discount Pct"
+     },
+     "strategy": {
+      "$ref": "#/components/schemas/Strategy",
+      "default": "buy_to_let"
+     },
+     "include_auctions": {
+      "type": "boolean",
+      "title": "Include Auctions",
+      "default": true
+     },
+     "auctions_only": {
+      "type": "boolean",
+      "title": "Auctions Only",
+      "default": false
+     },
+     "refurbishment_only": {
+      "type": "boolean",
+      "title": "Refurbishment Only",
+      "default": false
+     },
+     "nations": {
+      "items": {
+       "$ref": "#/components/schemas/Nation"
+      },
+      "type": "array",
+      "title": "Nations"
+     }
+    },
+    "type": "object",
+    "title": "SearchCriteria"
+   },
+   "SearchRequest": {
+    "properties": {
+     "criteria": {
+      "$ref": "#/components/schemas/SearchCriteria"
+     },
+     "options": {
+      "$ref": "#/components/schemas/AnalysisOptionsIn"
+     }
+    },
+    "type": "object",
+    "required": [
+     "criteria"
+    ],
+    "title": "SearchRequest"
+   },
+   "SearchResponse": {
+    "properties": {
+     "run": {
+      "$ref": "#/components/schemas/RunOut"
+     },
+     "results": {
+      "items": {
+       "$ref": "#/components/schemas/AnalysisRow"
+      },
+      "type": "array",
+      "title": "Results"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run",
+     "results"
+    ],
+    "title": "SearchResponse"
+   },
+   "Strategy": {
+    "type": "string",
+    "enum": [
+     "buy_to_let",
+     "flip",
+     "brr",
+     "hmo",
+     "residential"
+    ],
+    "title": "Strategy"
+   },
+   "TaxCalcIn": {
+    "properties": {
+     "price": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Price"
+     },
+     "nation": {
+      "$ref": "#/components/schemas/Nation"
+     },
+     "buyer": {
+      "$ref": "#/components/schemas/BuyerIn"
+     },
+     "completion_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Completion Date"
+     }
+    },
+    "type": "object",
+    "required": [
+     "price",
+     "nation"
+    ],
+    "title": "TaxCalcIn"
+   },
+   "Tenure": {
+    "type": "string",
+    "enum": [
+     "freehold",
+     "leasehold",
+     "share_of_freehold",
+     "commonhold",
+     "ownership",
+     "unknown"
+    ],
+    "title": "Tenure"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

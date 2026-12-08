@@ -1,0 +1,63 @@
+# Local development stack: PostGIS, Redis, API, Celery worker + beat, Next.js dashboard.
+# Usage: cp .env.example .env && docker compose up --build
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ukpi
+      POSTGRES_PASSWORD: ukpi
+      POSTGRES_DB: ukpi
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ukpi"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    environment:
+      UKPI_DATABASE_URL: postgresql+psycopg://ukpi:ukpi@db:5432/ukpi
+      UKPI_REDIS_URL: redis://redis:6379/0
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    environment:
+      UKPI_DATABASE_URL: postgresql+psycopg://ukpi:ukpi@db:5432/ukpi
+      UKPI_REDIS_URL: redis://redis:6379/0
+    command: celery -A app.tasks.celery_app:celery_app worker --loglevel=INFO --concurrency=2
+    depends_on: [api]
+
+  beat:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    environment:
+      UKPI_DATABASE_URL: postgresql+psycopg://ukpi:ukpi@db:5432/ukpi
+      UKPI_REDIS_URL: redis://redis:6379/0
+    command: celery -A app.tasks.celery_app:celery_app beat --loglevel=INFO --schedule /tmp/celerybeat-schedule
+    depends_on: [api]
+
+  web:
+    build:
+      context: ./frontend
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
