@@ -28,7 +28,7 @@ from typing import Any
 
 from app.domain.enums import DataStatus, PropertyType, Tenure
 from app.domain.geo import haversine_miles
-from app.domain.models import GeoPoint, Listing, RentalEvidence, SoldTransaction
+from app.domain.models import Listing, RentalEvidence, SoldTransaction
 from app.domain.provenance import DataPoint
 from app.providers.base import HpiProvider, RentProvider, SoldPriceProvider
 

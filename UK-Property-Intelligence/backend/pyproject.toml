@@ -36,9 +36,9 @@ addopts = "-q"
 markers = ["postgres: requires a PostgreSQL+PostGIS database (UKPI_TEST_DATABASE_URL)"]
 
 [tool.ruff]
-line-length = 110
+line-length = 130
 target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
-ignore = ["B008"]
+ignore = ["B008", "UP046"]

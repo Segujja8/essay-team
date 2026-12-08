@@ -81,22 +81,16 @@ class LLMClient:
         return keyword_extract(text)
 
     def _llm_extract(self, text: str) -> ExtractionResult:
-        import anthropic
-
         assert self._client is not None
-        try:
-            resp = self._client.messages.parse(
-                model=self.model,
-                max_tokens=16000,
-                system=_SYSTEM,
-                output_config={"effort": "medium"},
-                messages=[{"role": "user", "content": f"<document>\n{text}\n</document>"}],
-                output_format=LegalPackFindings,
-            )
-        except anthropic.RateLimitError:
-            raise
-        except anthropic.APIStatusError:
-            raise
+        # API errors propagate to extract_legal_pack(), which falls back to keyword extraction.
+        resp = self._client.messages.parse(
+            model=self.model,
+            max_tokens=16000,
+            system=_SYSTEM,
+            output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": f"<document>\n{text}\n</document>"}],
+            output_format=LegalPackFindings,
+        )
         if resp.stop_reason == "refusal" or resp.parsed_output is None:
             raise RuntimeError(f"No structured output (stop_reason={resp.stop_reason})")
         findings = resp.parsed_output

@@ -130,7 +130,7 @@ def main() -> None:
                 "floor_area_source": "mock_epc_join", "is_synthetic": True,
             })
 
-        for i in range(45):
+        for _ in range(45):
             t = pick_type(rng)
             b = beds_for(t, rng)
             r = rent2 * (0.65 + 0.2 * b) * (1 + rng.uniform(-0.1, 0.1))

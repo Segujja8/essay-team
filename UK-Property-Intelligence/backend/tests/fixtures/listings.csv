@@ -1,0 +1,3 @@
+source_name,listing_id,url,address,postcode,nation,lat,lon,property_type,bedrooms,bathrooms,floor_area_sqm,tenure,lease_years_remaining,asking_price,previous_asking_price,sale_method,auction_date,service_charge_annual,ground_rent_annual,ground_rent_review,epc_rating,description,first_seen_at
+ExampleFeed,F-1,,"Flat 3, 10 Example Street, Testville",M1 1AA,england,53.481,-2.237,flat,2,1,61,leasehold,95,175000,185000,private_treaty,,1200,,,C,Two bed flat,2026-10-01T09:00:00Z
+ExampleFeed,F-2,,"22 Sample Road, Testville",M1 1AB,england,53.4815,-2.238,terraced,3,1,,freehold,,,,private_treaty,,,,,,Missing price row,
