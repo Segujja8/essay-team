@@ -1,0 +1,33 @@
+{
+ "_notice": "SYNTHETIC DATA FOR LOCAL DEVELOPMENT ONLY. Not real properties, prices, rents or transactions.",
+ "seed": 42,
+ "items": [
+  {
+   "kind": "article_4_direction",
+   "name": "Synthtown HMO Article 4 Direction (synthetic)",
+   "reference": "A4-SYN-001",
+   "lat": 53.483,
+   "lon": -2.235,
+   "radius_m": 900,
+   "detail": "Removes permitted development for C3 to C4 (small HMO) change of use."
+  },
+  {
+   "kind": "conservation_area",
+   "name": "Old Mockford Conservation Area (synthetic)",
+   "reference": "CA-MOC-01",
+   "lat": 51.482,
+   "lon": -3.175,
+   "radius_m": 500,
+   "detail": null
+  },
+  {
+   "kind": "selective_licensing",
+   "name": "Fakeburgh Central licensing area (synthetic)",
+   "reference": "SL-FAK-01",
+   "lat": 55.859,
+   "lon": -4.248,
+   "radius_m": 700,
+   "detail": null
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# Residential property transaction tax rates.
+#
+# IMPORTANT: Tax rates change. Each regime records `effective_from`, the official
+# source and the date the values were last checked by a human (`last_reviewed`).
+# The calculator refuses to run for a completion date before `effective_from`
+# and flags a warning if `last_reviewed` is older than `review_warning_days`.
+# Always confirm with HMRC / Revenue Scotland / Welsh Revenue Authority before relying on results.
+#
+# Bands: [lower_inclusive, upper_exclusive_or_null, rate_percent]
+
+review_warning_days: 180
+
+sdlt:  # England and Northern Ireland (HMRC Stamp Duty Land Tax)
+  effective_from: 2025-04-01
+  last_reviewed: 2026-12-08
+  source_url: https://www.gov.uk/stamp-duty-land-tax/residential-property-rates
+  standard_bands:
+    - [0, 125000, 0]
+    - [125000, 250000, 2]
+    - [250000, 925000, 5]
+    - [925000, 1500000, 10]
+    - [1500000, null, 12]
+  higher_rates_surcharge_pct: 5      # additional dwellings / companies, added to every band
+  higher_rates_min_price: 40000
+  non_resident_surcharge_pct: 2
+  first_time_buyer:
+    max_price: 500000
+    bands:
+      - [0, 300000, 0]
+      - [300000, 500000, 5]
+  notes: >
+    Companies buying a dwelling over £500,000 may face the 17% flat rate; not modelled.
+
+lbtt:  # Scotland (Revenue Scotland Land and Buildings Transaction Tax)
+  effective_from: 2024-12-05
+  last_reviewed: 2026-12-08
+  source_url: https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property
+  standard_bands:
+    - [0, 145000, 0]
+    - [145000, 250000, 2]
+    - [250000, 325000, 5]
+    - [325000, 750000, 10]
+    - [750000, null, 12]
+  ads_pct_of_total_price: 8          # Additional Dwelling Supplement, charged on the whole price
+  ads_min_price: 40000
+  first_time_buyer:
+    nil_band_upper: 175000
+
+ltt:  # Wales (Welsh Revenue Authority Land Transaction Tax)
+  effective_from: 2024-12-11
+  last_reviewed: 2026-12-08
+  source_url: https://www.gov.wales/land-transaction-tax-rates-and-bands
+  main_bands:
+    - [0, 225000, 0]
+    - [225000, 400000, 6]
+    - [400000, 750000, 7.5]
+    - [750000, 1500000, 10]
+    - [1500000, null, 12]
+  higher_bands:
+    - [0, 180000, 5]
+    - [180000, 250000, 8.5]
+    - [250000, 400000, 10]
+    - [400000, 750000, 12.5]
+    - [750000, 1500000, 15]
+    - [1500000, null, 17]
+  higher_rates_min_price: 40000
+  notes: Wales has no first-time buyer relief; the main-rate nil band applies to all main-rate buyers.

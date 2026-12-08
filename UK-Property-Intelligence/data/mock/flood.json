@@ -1,0 +1,22 @@
+{
+ "_notice": "SYNTHETIC DATA FOR LOCAL DEVELOPMENT ONLY. Not real properties, prices, rents or transactions.",
+ "seed": 42,
+ "items": [
+  {
+   "lat": 51.476,
+   "lon": -3.185,
+   "radius_m": 600,
+   "in_warning_area": true,
+   "long_term_risk": "high",
+   "detail": "Synthetic river flood zone"
+  },
+  {
+   "lat": 54.604,
+   "lon": -5.925,
+   "radius_m": 400,
+   "in_warning_area": true,
+   "long_term_risk": "medium",
+   "detail": "Synthetic coastal flood zone"
+  }
+ ]
+}

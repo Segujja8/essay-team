@@ -1,0 +1,38 @@
+{
+ "_notice": "SYNTHETIC DATA FOR LOCAL DEVELOPMENT ONLY. Not real properties, prices, rents or transactions.",
+ "seed": 42,
+ "items": [
+  {
+   "prefix": "ZZ1",
+   "nation": "england",
+   "lat": 53.48,
+   "lon": -2.24,
+   "region": "synthtown",
+   "admin_district": "Synthtown Council (synthetic)"
+  },
+  {
+   "prefix": "ZZ2",
+   "nation": "wales",
+   "lat": 51.48,
+   "lon": -3.18,
+   "region": "mockford",
+   "admin_district": "Mockford Council (synthetic)"
+  },
+  {
+   "prefix": "ZZ3",
+   "nation": "scotland",
+   "lat": 55.86,
+   "lon": -4.25,
+   "region": "fakeburgh",
+   "admin_district": "Fakeburgh Council (synthetic)"
+  },
+  {
+   "prefix": "ZZ4",
+   "nation": "northern_ireland",
+   "lat": 54.6,
+   "lon": -5.93,
+   "region": "demoville",
+   "admin_district": "Demoville Council (synthetic)"
+  }
+ ]
+}

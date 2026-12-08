@@ -1,0 +1,66 @@
+# Investment scoring configuration.
+#
+# Weights are percentages and must sum to 100 for each profile. `default` is the profile the
+# brief specifies; strategy profiles override it so ranking follows the investor's strategy.
+# Each component is scored 0-100 by mapping a metric through piecewise-linear `curves`
+# ([metric_value, score] points; values outside the range are clamped).
+#
+# A component whose input is missing scores `missing_component_score` (0 by default): missing
+# data is never rewarded. Data confidence is reported separately.
+
+missing_component_score: 0
+
+weights:
+  default:
+    discount: 25
+    yield: 20
+    cash_flow: 15
+    location_demand: 15
+    risk: 10
+    capital_growth: 10
+    exit: 5
+  buy_to_let: {}          # uses default
+  brr:
+    discount: 30
+    yield: 15
+    cash_flow: 15
+    location_demand: 15
+    risk: 10
+    capital_growth: 10
+    exit: 5
+  flip:
+    discount: 35
+    yield: 0
+    cash_flow: 0
+    location_demand: 10
+    risk: 15
+    capital_growth: 15
+    exit: 25
+  hmo:
+    discount: 15
+    yield: 25
+    cash_flow: 25
+    location_demand: 15
+    risk: 10
+    capital_growth: 5
+    exit: 5
+  residential:
+    discount: 25
+    yield: 0
+    cash_flow: 0
+    location_demand: 15
+    risk: 25
+    capital_growth: 25
+    exit: 10
+
+curves:
+  discount_pct:        [[-10, 0], [0, 30], [10, 70], [25, 100]]
+  gross_yield_pct:     [[3, 0], [5, 40], [7, 70], [10, 100]]
+  monthly_cash_flow:   [[-200, 0], [0, 30], [200, 70], [500, 100]]
+  flip_roi_pct:        [[0, 0], [10, 40], [20, 70], [35, 100]]
+  rental_evidence:     [[0, 0], [5, 30], [12, 60], [25, 90], [40, 100]]
+  hpi_cagr_pct:        [[-2, 0], [0, 30], [3, 65], [6, 100]]
+  sales_last_12m:      [[0, 0], [3, 30], [10, 65], [25, 100]]
+
+# Score is capped if the pessimistic scenario loses money each month (cash-flow strategies).
+pessimistic_negative_cash_flow_cap: 75

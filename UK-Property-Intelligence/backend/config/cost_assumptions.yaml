@@ -1,0 +1,74 @@
+# Default cost ASSUMPTIONS used when a property-specific figure is not available.
+#
+# These are not market data. Every value used from this file is labelled
+# status=estimated, source="assumption:cost_assumptions.yaml" in outputs, and
+# users should override them with real quotes. Review them for your own deals.
+
+financing:
+  deposit_pct: 25
+  mortgage_rate_pct: 5.0
+  mortgage_term_years: 25
+  interest_only: true
+  lender_arrangement_fee: 1995
+  broker_fee: 500
+  stress_rate_pct: 5.5          # rate commonly used by BTL lenders for ICR tests
+  icr_required_pct: 125         # basic-rate taxpayer / company; 145% for higher-rate individuals
+  refinance_ltv_pct: 75
+
+acquisition:
+  solicitor_fees: 1800          # incl. VAT, disbursements; leasehold usually higher
+  leasehold_solicitor_extra: 500
+  survey_fees: 600
+  auction_buyers_premium_pct: 1.2
+  auction_buyers_premium_min: 1500
+  auction_admin_fee: 1200       # many auction houses charge an admin/contract fee; check the legal pack
+  auction_legal_pack_review: 600
+
+operating:
+  letting_and_management_pct_of_rent: 12   # incl. VAT
+  hmo_management_pct_of_rent: 15
+  insurance_annual: 450
+  insurance_annual_hmo: 900
+  maintenance_pct_of_rent: 8
+  void_weeks_per_year: 3
+  compliance_annual: 450                   # gas safety, EICR (amortised), alarms, EPC (amortised)
+  hmo_compliance_annual: 1500              # fire alarm servicing, emergency lighting etc.
+  hmo_licence_fee_total: 1200              # varies widely by council; amortised over licence term
+  hmo_licence_years: 5
+  selective_licence_fee_total: 750
+  selective_licence_years: 5
+  hmo_bills_monthly_per_room: 120          # utilities, broadband, council tax often paid by landlord
+
+refurbishment:
+  # Per-square-metre refurbishment cost bands (very rough; get builder quotes).
+  light_per_sqm: 250
+  medium_per_sqm: 600
+  heavy_per_sqm: 1100
+  contingency_pct: 15
+
+exit:
+  selling_costs_pct: 2.0        # agent + conveyancing on resale
+  flip_holding_months: 6
+
+scenarios:
+  optimistic:
+    rent_change_pct: 5
+    void_weeks_per_year: 1
+    rate_change_pct_points: -0.5
+    refurb_overrun_pct: 0
+    exit_value_change_pct: 5
+    maintenance_pct_of_rent: 5
+  realistic:
+    rent_change_pct: 0
+    void_weeks_per_year: 3
+    rate_change_pct_points: 0
+    refurb_overrun_pct: 10
+    exit_value_change_pct: 0
+    maintenance_pct_of_rent: 8
+  pessimistic:
+    rent_change_pct: -10
+    void_weeks_per_year: 8
+    rate_change_pct_points: 1.5
+    refurb_overrun_pct: 25
+    exit_value_change_pct: -10
+    maintenance_pct_of_rent: 12

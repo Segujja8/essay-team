@@ -1,0 +1,2886 @@
+{
+ "_notice": "SYNTHETIC DATA FOR LOCAL DEVELOPMENT ONLY. Not real properties, prices, rents or transactions.",
+ "seed": 42,
+ "items": [
+  {
+   "region": "synthtown",
+   "month": "2015-01-01",
+   "index": 100.0
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-02-01",
+   "index": 100.442
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-03-01",
+   "index": 100.839
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-04-01",
+   "index": 101.154
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-05-01",
+   "index": 101.371
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-06-01",
+   "index": 101.499
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-07-01",
+   "index": 101.567
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-08-01",
+   "index": 101.62
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-09-01",
+   "index": 101.709
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-10-01",
+   "index": 101.873
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-11-01",
+   "index": 102.135
+  },
+  {
+   "region": "synthtown",
+   "month": "2015-12-01",
+   "index": 102.495
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-01-01",
+   "index": 102.926
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-02-01",
+   "index": 103.388
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-03-01",
+   "index": 103.83
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-04-01",
+   "index": 104.206
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-05-01",
+   "index": 104.488
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-06-01",
+   "index": 104.669
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-07-01",
+   "index": 104.769
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-08-01",
+   "index": 104.827
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-09-01",
+   "index": 104.892
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-10-01",
+   "index": 105.013
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-11-01",
+   "index": 105.224
+  },
+  {
+   "region": "synthtown",
+   "month": "2016-12-01",
+   "index": 105.54
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-01-01",
+   "index": 105.948
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-02-01",
+   "index": 106.413
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-03-01",
+   "index": 106.887
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-04-01",
+   "index": 107.318
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-05-01",
+   "index": 107.666
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-06-01",
+   "index": 107.912
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-07-01",
+   "index": 108.059
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-08-01",
+   "index": 108.137
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-09-01",
+   "index": 108.193
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-10-01",
+   "index": 108.28
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-11-01",
+   "index": 108.442
+  },
+  {
+   "region": "synthtown",
+   "month": "2017-12-01",
+   "index": 108.706
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-01-01",
+   "index": 109.076
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-02-01",
+   "index": 109.528
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-03-01",
+   "index": 110.019
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-04-01",
+   "index": 110.495
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-05-01",
+   "index": 110.907
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-06-01",
+   "index": 111.221
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-07-01",
+   "index": 111.428
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-08-01",
+   "index": 111.544
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-09-01",
+   "index": 111.609
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-10-01",
+   "index": 111.673
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-11-01",
+   "index": 111.792
+  },
+  {
+   "region": "synthtown",
+   "month": "2018-12-01",
+   "index": 112.003
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-01-01",
+   "index": 112.324
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-02-01",
+   "index": 112.747
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-03-01",
+   "index": 113.237
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-04-01",
+   "index": 113.744
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-05-01",
+   "index": 114.212
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-06-01",
+   "index": 114.596
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-07-01",
+   "index": 114.872
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-08-01",
+   "index": 115.041
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-09-01",
+   "index": 115.132
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-10-01",
+   "index": 115.192
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-11-01",
+   "index": 115.276
+  },
+  {
+   "region": "synthtown",
+   "month": "2019-12-01",
+   "index": 115.436
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-01-01",
+   "index": 115.703
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-02-01",
+   "index": 116.083
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-03-01",
+   "index": 116.555
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-04-01",
+   "index": 117.074
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-05-01",
+   "index": 117.586
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-06-01",
+   "index": 118.037
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-07-01",
+   "index": 118.387
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-08-01",
+   "index": 118.622
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-09-01",
+   "index": 118.756
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-10-01",
+   "index": 118.829
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-11-01",
+   "index": 118.895
+  },
+  {
+   "region": "synthtown",
+   "month": "2020-12-01",
+   "index": 119.01
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-01-01",
+   "index": 119.22
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-02-01",
+   "index": 119.547
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-03-01",
+   "index": 119.984
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-04-01",
+   "index": 120.499
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-05-01",
+   "index": 121.04
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-06-01",
+   "index": 121.547
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-07-01",
+   "index": 121.97
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-08-01",
+   "index": 122.28
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-09-01",
+   "index": 122.474
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-10-01",
+   "index": 122.579
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-11-01",
+   "index": 122.643
+  },
+  {
+   "region": "synthtown",
+   "month": "2021-12-01",
+   "index": 122.726
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-01-01",
+   "index": 122.883
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-02-01",
+   "index": 123.151
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-03-01",
+   "index": 123.541
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-04-01",
+   "index": 124.032
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-05-01",
+   "index": 124.582
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-06-01",
+   "index": 125.132
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-07-01",
+   "index": 125.623
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-08-01",
+   "index": 126.011
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-09-01",
+   "index": 126.278
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-10-01",
+   "index": 126.433
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-11-01",
+   "index": 126.516
+  },
+  {
+   "region": "synthtown",
+   "month": "2022-12-01",
+   "index": 126.584
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-01-01",
+   "index": 126.696
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-02-01",
+   "index": 126.905
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-03-01",
+   "index": 127.236
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-04-01",
+   "index": 127.688
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-05-01",
+   "index": 128.228
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-06-01",
+   "index": 128.803
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-07-01",
+   "index": 129.351
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-08-01",
+   "index": 129.816
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-09-01",
+   "index": 130.163
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-10-01",
+   "index": 130.385
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-11-01",
+   "index": 130.506
+  },
+  {
+   "region": "synthtown",
+   "month": "2023-12-01",
+   "index": 130.577
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-01-01",
+   "index": 130.66
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-02-01",
+   "index": 130.813
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-03-01",
+   "index": 131.082
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-04-01",
+   "index": 131.479
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-05-01",
+   "index": 131.991
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-06-01",
+   "index": 132.572
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-07-01",
+   "index": 133.161
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-08-01",
+   "index": 133.695
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-09-01",
+   "index": 134.125
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-10-01",
+   "index": 134.426
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-11-01",
+   "index": 134.605
+  },
+  {
+   "region": "synthtown",
+   "month": "2024-12-01",
+   "index": 134.701
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-01-01",
+   "index": 134.771
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-02-01",
+   "index": 134.881
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-03-01",
+   "index": 135.087
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-04-01",
+   "index": 135.422
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-05-01",
+   "index": 135.887
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-06-01",
+   "index": 136.452
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-07-01",
+   "index": 137.064
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-08-01",
+   "index": 137.655
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-09-01",
+   "index": 138.164
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-10-01",
+   "index": 138.551
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-11-01",
+   "index": 138.805
+  },
+  {
+   "region": "synthtown",
+   "month": "2025-12-01",
+   "index": 138.946
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-01-01",
+   "index": 139.025
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-02-01",
+   "index": 139.107
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-03-01",
+   "index": 139.257
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-04-01",
+   "index": 139.525
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-05-01",
+   "index": 139.931
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-06-01",
+   "index": 140.461
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-07-01",
+   "index": 141.073
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-08-01",
+   "index": 141.704
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-09-01",
+   "index": 142.284
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-10-01",
+   "index": 142.758
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-11-01",
+   "index": 143.097
+  },
+  {
+   "region": "synthtown",
+   "month": "2026-12-01",
+   "index": 143.304
+  },
+  {
+   "region": "mockford",
+   "month": "2015-01-01",
+   "index": 100.0
+  },
+  {
+   "region": "mockford",
+   "month": "2015-02-01",
+   "index": 100.409
+  },
+  {
+   "region": "mockford",
+   "month": "2015-03-01",
+   "index": 100.772
+  },
+  {
+   "region": "mockford",
+   "month": "2015-04-01",
+   "index": 101.053
+  },
+  {
+   "region": "mockford",
+   "month": "2015-05-01",
+   "index": 101.236
+  },
+  {
+   "region": "mockford",
+   "month": "2015-06-01",
+   "index": 101.33
+  },
+  {
+   "region": "mockford",
+   "month": "2015-07-01",
+   "index": 101.364
+  },
+  {
+   "region": "mockford",
+   "month": "2015-08-01",
+   "index": 101.384
+  },
+  {
+   "region": "mockford",
+   "month": "2015-09-01",
+   "index": 101.439
+  },
+  {
+   "region": "mockford",
+   "month": "2015-10-01",
+   "index": 101.568
+  },
+  {
+   "region": "mockford",
+   "month": "2015-11-01",
+   "index": 101.796
+  },
+  {
+   "region": "mockford",
+   "month": "2015-12-01",
+   "index": 102.12
+  },
+  {
+   "region": "mockford",
+   "month": "2016-01-01",
+   "index": 102.517
+  },
+  {
+   "region": "mockford",
+   "month": "2016-02-01",
+   "index": 102.942
+  },
+  {
+   "region": "mockford",
+   "month": "2016-03-01",
+   "index": 103.347
+  },
+  {
+   "region": "mockford",
+   "month": "2016-04-01",
+   "index": 103.687
+  },
+  {
+   "region": "mockford",
+   "month": "2016-05-01",
+   "index": 103.933
+  },
+  {
+   "region": "mockford",
+   "month": "2016-06-01",
+   "index": 104.079
+  },
+  {
+   "region": "mockford",
+   "month": "2016-07-01",
+   "index": 104.144
+  },
+  {
+   "region": "mockford",
+   "month": "2016-08-01",
+   "index": 104.167
+  },
+  {
+   "region": "mockford",
+   "month": "2016-09-01",
+   "index": 104.196
+  },
+  {
+   "region": "mockford",
+   "month": "2016-10-01",
+   "index": 104.282
+  },
+  {
+   "region": "mockford",
+   "month": "2016-11-01",
+   "index": 104.457
+  },
+  {
+   "region": "mockford",
+   "month": "2016-12-01",
+   "index": 104.736
+  },
+  {
+   "region": "mockford",
+   "month": "2017-01-01",
+   "index": 105.106
+  },
+  {
+   "region": "mockford",
+   "month": "2017-02-01",
+   "index": 105.532
+  },
+  {
+   "region": "mockford",
+   "month": "2017-03-01",
+   "index": 105.966
+  },
+  {
+   "region": "mockford",
+   "month": "2017-04-01",
+   "index": 106.359
+  },
+  {
+   "region": "mockford",
+   "month": "2017-05-01",
+   "index": 106.668
+  },
+  {
+   "region": "mockford",
+   "month": "2017-06-01",
+   "index": 106.876
+  },
+  {
+   "region": "mockford",
+   "month": "2017-07-01",
+   "index": 106.986
+  },
+  {
+   "region": "mockford",
+   "month": "2017-08-01",
+   "index": 107.028
+  },
+  {
+   "region": "mockford",
+   "month": "2017-09-01",
+   "index": 107.048
+  },
+  {
+   "region": "mockford",
+   "month": "2017-10-01",
+   "index": 107.098
+  },
+  {
+   "region": "mockford",
+   "month": "2017-11-01",
+   "index": 107.222
+  },
+  {
+   "region": "mockford",
+   "month": "2017-12-01",
+   "index": 107.448
+  },
+  {
+   "region": "mockford",
+   "month": "2018-01-01",
+   "index": 107.778
+  },
+  {
+   "region": "mockford",
+   "month": "2018-02-01",
+   "index": 108.189
+  },
+  {
+   "region": "mockford",
+   "month": "2018-03-01",
+   "index": 108.637
+  },
+  {
+   "region": "mockford",
+   "month": "2018-04-01",
+   "index": 109.071
+  },
+  {
+   "region": "mockford",
+   "month": "2018-05-01",
+   "index": 109.441
+  },
+  {
+   "region": "mockford",
+   "month": "2018-06-01",
+   "index": 109.715
+  },
+  {
+   "region": "mockford",
+   "month": "2018-07-01",
+   "index": 109.883
+  },
+  {
+   "region": "mockford",
+   "month": "2018-08-01",
+   "index": 109.96
+  },
+  {
+   "region": "mockford",
+   "month": "2018-09-01",
+   "index": 109.987
+  },
+  {
+   "region": "mockford",
+   "month": "2018-10-01",
+   "index": 110.015
+  },
+  {
+   "region": "mockford",
+   "month": "2018-11-01",
+   "index": 110.094
+  },
+  {
+   "region": "mockford",
+   "month": "2018-12-01",
+   "index": 110.266
+  },
+  {
+   "region": "mockford",
+   "month": "2019-01-01",
+   "index": 110.546
+  },
+  {
+   "region": "mockford",
+   "month": "2019-02-01",
+   "index": 110.925
+  },
+  {
+   "region": "mockford",
+   "month": "2019-03-01",
+   "index": 111.37
+  },
+  {
+   "region": "mockford",
+   "month": "2019-04-01",
+   "index": 111.831
+  },
+  {
+   "region": "mockford",
+   "month": "2019-05-01",
+   "index": 112.254
+  },
+  {
+   "region": "mockford",
+   "month": "2019-06-01",
+   "index": 112.594
+  },
+  {
+   "region": "mockford",
+   "month": "2019-07-01",
+   "index": 112.828
+  },
+  {
+   "region": "mockford",
+   "month": "2019-08-01",
+   "index": 112.956
+  },
+  {
+   "region": "mockford",
+   "month": "2019-09-01",
+   "index": 113.008
+  },
+  {
+   "region": "mockford",
+   "month": "2019-10-01",
+   "index": 113.029
+  },
+  {
+   "region": "mockford",
+   "month": "2019-11-01",
+   "index": 113.074
+  },
+  {
+   "region": "mockford",
+   "month": "2019-12-01",
+   "index": 113.193
+  },
+  {
+   "region": "mockford",
+   "month": "2020-01-01",
+   "index": 113.417
+  },
+  {
+   "region": "mockford",
+   "month": "2020-02-01",
+   "index": 113.752
+  },
+  {
+   "region": "mockford",
+   "month": "2020-03-01",
+   "index": 114.176
+  },
+  {
+   "region": "mockford",
+   "month": "2020-04-01",
+   "index": 114.647
+  },
+  {
+   "region": "mockford",
+   "month": "2020-05-01",
+   "index": 115.11
+  },
+  {
+   "region": "mockford",
+   "month": "2020-06-01",
+   "index": 115.513
+  },
+  {
+   "region": "mockford",
+   "month": "2020-07-01",
+   "index": 115.817
+  },
+  {
+   "region": "mockford",
+   "month": "2020-08-01",
+   "index": 116.008
+  },
+  {
+   "region": "mockford",
+   "month": "2020-09-01",
+   "index": 116.101
+  },
+  {
+   "region": "mockford",
+   "month": "2020-10-01",
+   "index": 116.133
+  },
+  {
+   "region": "mockford",
+   "month": "2020-11-01",
+   "index": 116.159
+  },
+  {
+   "region": "mockford",
+   "month": "2020-12-01",
+   "index": 116.233
+  },
+  {
+   "region": "mockford",
+   "month": "2021-01-01",
+   "index": 116.399
+  },
+  {
+   "region": "mockford",
+   "month": "2021-02-01",
+   "index": 116.68
+  },
+  {
+   "region": "mockford",
+   "month": "2021-03-01",
+   "index": 117.068
+  },
+  {
+   "region": "mockford",
+   "month": "2021-04-01",
+   "index": 117.531
+  },
+  {
+   "region": "mockford",
+   "month": "2021-05-01",
+   "index": 118.019
+  },
+  {
+   "region": "mockford",
+   "month": "2021-06-01",
+   "index": 118.474
+  },
+  {
+   "region": "mockford",
+   "month": "2021-07-01",
+   "index": 118.847
+  },
+  {
+   "region": "mockford",
+   "month": "2021-08-01",
+   "index": 119.109
+  },
+  {
+   "region": "mockford",
+   "month": "2021-09-01",
+   "index": 119.258
+  },
+  {
+   "region": "mockford",
+   "month": "2021-10-01",
+   "index": 119.321
+  },
+  {
+   "region": "mockford",
+   "month": "2021-11-01",
+   "index": 119.344
+  },
+  {
+   "region": "mockford",
+   "month": "2021-12-01",
+   "index": 119.385
+  },
+  {
+   "region": "mockford",
+   "month": "2022-01-01",
+   "index": 119.498
+  },
+  {
+   "region": "mockford",
+   "month": "2022-02-01",
+   "index": 119.719
+  },
+  {
+   "region": "mockford",
+   "month": "2022-03-01",
+   "index": 120.057
+  },
+  {
+   "region": "mockford",
+   "month": "2022-04-01",
+   "index": 120.495
+  },
+  {
+   "region": "mockford",
+   "month": "2022-05-01",
+   "index": 120.989
+  },
+  {
+   "region": "mockford",
+   "month": "2022-06-01",
+   "index": 121.483
+  },
+  {
+   "region": "mockford",
+   "month": "2022-07-01",
+   "index": 121.919
+  },
+  {
+   "region": "mockford",
+   "month": "2022-08-01",
+   "index": 122.255
+  },
+  {
+   "region": "mockford",
+   "month": "2022-09-01",
+   "index": 122.473
+  },
+  {
+   "region": "mockford",
+   "month": "2022-10-01",
+   "index": 122.583
+  },
+  {
+   "region": "mockford",
+   "month": "2022-11-01",
+   "index": 122.623
+  },
+  {
+   "region": "mockford",
+   "month": "2022-12-01",
+   "index": 122.647
+  },
+  {
+   "region": "mockford",
+   "month": "2023-01-01",
+   "index": 122.715
+  },
+  {
+   "region": "mockford",
+   "month": "2023-02-01",
+   "index": 122.876
+  },
+  {
+   "region": "mockford",
+   "month": "2023-03-01",
+   "index": 123.156
+  },
+  {
+   "region": "mockford",
+   "month": "2023-04-01",
+   "index": 123.552
+  },
+  {
+   "region": "mockford",
+   "month": "2023-05-01",
+   "index": 124.034
+  },
+  {
+   "region": "mockford",
+   "month": "2023-06-01",
+   "index": 124.549
+  },
+  {
+   "region": "mockford",
+   "month": "2023-07-01",
+   "index": 125.037
+  },
+  {
+   "region": "mockford",
+   "month": "2023-08-01",
+   "index": 125.445
+  },
+  {
+   "region": "mockford",
+   "month": "2023-09-01",
+   "index": 125.738
+  },
+  {
+   "region": "mockford",
+   "month": "2023-10-01",
+   "index": 125.91
+  },
+  {
+   "region": "mockford",
+   "month": "2023-11-01",
+   "index": 125.986
+  },
+  {
+   "region": "mockford",
+   "month": "2023-12-01",
+   "index": 126.013
+  },
+  {
+   "region": "mockford",
+   "month": "2024-01-01",
+   "index": 126.05
+  },
+  {
+   "region": "mockford",
+   "month": "2024-02-01",
+   "index": 126.156
+  },
+  {
+   "region": "mockford",
+   "month": "2024-03-01",
+   "index": 126.373
+  },
+  {
+   "region": "mockford",
+   "month": "2024-04-01",
+   "index": 126.715
+  },
+  {
+   "region": "mockford",
+   "month": "2024-05-01",
+   "index": 127.165
+  },
+  {
+   "region": "mockford",
+   "month": "2024-06-01",
+   "index": 127.682
+  },
+  {
+   "region": "mockford",
+   "month": "2024-07-01",
+   "index": 128.207
+  },
+  {
+   "region": "mockford",
+   "month": "2024-08-01",
+   "index": 128.679
+  },
+  {
+   "region": "mockford",
+   "month": "2024-09-01",
+   "index": 129.049
+  },
+  {
+   "region": "mockford",
+   "month": "2024-10-01",
+   "index": 129.296
+  },
+  {
+   "region": "mockford",
+   "month": "2024-11-01",
+   "index": 129.425
+  },
+  {
+   "region": "mockford",
+   "month": "2024-12-01",
+   "index": 129.474
+  },
+  {
+   "region": "mockford",
+   "month": "2025-01-01",
+   "index": 129.498
+  },
+  {
+   "region": "mockford",
+   "month": "2025-02-01",
+   "index": 129.561
+  },
+  {
+   "region": "mockford",
+   "month": "2025-03-01",
+   "index": 129.716
+  },
+  {
+   "region": "mockford",
+   "month": "2025-04-01",
+   "index": 129.994
+  },
+  {
+   "region": "mockford",
+   "month": "2025-05-01",
+   "index": 130.397
+  },
+  {
+   "region": "mockford",
+   "month": "2025-06-01",
+   "index": 130.896
+  },
+  {
+   "region": "mockford",
+   "month": "2025-07-01",
+   "index": 131.439
+  },
+  {
+   "region": "mockford",
+   "month": "2025-08-01",
+   "index": 131.962
+  },
+  {
+   "region": "mockford",
+   "month": "2025-09-01",
+   "index": 132.407
+  },
+  {
+   "region": "mockford",
+   "month": "2025-10-01",
+   "index": 132.733
+  },
+  {
+   "region": "mockford",
+   "month": "2025-11-01",
+   "index": 132.932
+  },
+  {
+   "region": "mockford",
+   "month": "2025-12-01",
+   "index": 133.023
+  },
+  {
+   "region": "mockford",
+   "month": "2026-01-01",
+   "index": 133.054
+  },
+  {
+   "region": "mockford",
+   "month": "2026-02-01",
+   "index": 133.088
+  },
+  {
+   "region": "mockford",
+   "month": "2026-03-01",
+   "index": 133.188
+  },
+  {
+   "region": "mockford",
+   "month": "2026-04-01",
+   "index": 133.4
+  },
+  {
+   "region": "mockford",
+   "month": "2026-05-01",
+   "index": 133.743
+  },
+  {
+   "region": "mockford",
+   "month": "2026-06-01",
+   "index": 134.205
+  },
+  {
+   "region": "mockford",
+   "month": "2026-07-01",
+   "index": 134.745
+  },
+  {
+   "region": "mockford",
+   "month": "2026-08-01",
+   "index": 135.302
+  },
+  {
+   "region": "mockford",
+   "month": "2026-09-01",
+   "index": 135.811
+  },
+  {
+   "region": "mockford",
+   "month": "2026-10-01",
+   "index": 136.219
+  },
+  {
+   "region": "mockford",
+   "month": "2026-11-01",
+   "index": 136.497
+  },
+  {
+   "region": "mockford",
+   "month": "2026-12-01",
+   "index": 136.648
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-01-01",
+   "index": 100.0
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-02-01",
+   "index": 100.392
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-03-01",
+   "index": 100.738
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-04-01",
+   "index": 101.003
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-05-01",
+   "index": 101.169
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-06-01",
+   "index": 101.246
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-07-01",
+   "index": 101.263
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-08-01",
+   "index": 101.266
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-09-01",
+   "index": 101.304
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-10-01",
+   "index": 101.416
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-11-01",
+   "index": 101.627
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2015-12-01",
+   "index": 101.934
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-01-01",
+   "index": 102.312
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-02-01",
+   "index": 102.72
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-03-01",
+   "index": 103.107
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-04-01",
+   "index": 103.429
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-05-01",
+   "index": 103.657
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-06-01",
+   "index": 103.785
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-07-01",
+   "index": 103.833
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-08-01",
+   "index": 103.838
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-09-01",
+   "index": 103.85
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-10-01",
+   "index": 103.918
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-11-01",
+   "index": 104.076
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2016-12-01",
+   "index": 104.336
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-01-01",
+   "index": 104.687
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-02-01",
+   "index": 105.094
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-03-01",
+   "index": 105.509
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-04-01",
+   "index": 105.882
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-05-01",
+   "index": 106.173
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-06-01",
+   "index": 106.362
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-07-01",
+   "index": 106.453
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-08-01",
+   "index": 106.478
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-09-01",
+   "index": 106.48
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-10-01",
+   "index": 106.512
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-11-01",
+   "index": 106.618
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2017-12-01",
+   "index": 106.825
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-01-01",
+   "index": 107.135
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-02-01",
+   "index": 107.525
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-03-01",
+   "index": 107.953
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-04-01",
+   "index": 108.366
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-05-01",
+   "index": 108.716
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-06-01",
+   "index": 108.969
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-07-01",
+   "index": 109.118
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-08-01",
+   "index": 109.177
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-09-01",
+   "index": 109.185
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-10-01",
+   "index": 109.194
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-11-01",
+   "index": 109.255
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2018-12-01",
+   "index": 109.407
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-01-01",
+   "index": 109.667
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-02-01",
+   "index": 110.025
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-03-01",
+   "index": 110.448
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-04-01",
+   "index": 110.886
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-05-01",
+   "index": 111.287
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-06-01",
+   "index": 111.606
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-07-01",
+   "index": 111.819
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-08-01",
+   "index": 111.928
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-09-01",
+   "index": 111.96
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-10-01",
+   "index": 111.962
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-11-01",
+   "index": 111.989
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2019-12-01",
+   "index": 112.088
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-01-01",
+   "index": 112.291
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-02-01",
+   "index": 112.603
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-03-01",
+   "index": 113.005
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-04-01",
+   "index": 113.452
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-05-01",
+   "index": 113.891
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-06-01",
+   "index": 114.271
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-07-01",
+   "index": 114.552
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-08-01",
+   "index": 114.722
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-09-01",
+   "index": 114.795
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-10-01",
+   "index": 114.808
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-11-01",
+   "index": 114.814
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2020-12-01",
+   "index": 114.868
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-01-01",
+   "index": 115.014
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-02-01",
+   "index": 115.272
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-03-01",
+   "index": 115.636
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-04-01",
+   "index": 116.074
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-05-01",
+   "index": 116.536
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-06-01",
+   "index": 116.966
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-07-01",
+   "index": 117.315
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-08-01",
+   "index": 117.554
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-09-01",
+   "index": 117.682
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-10-01",
+   "index": 117.724
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-11-01",
+   "index": 117.727
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2021-12-01",
+   "index": 117.749
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-01-01",
+   "index": 117.84
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-02-01",
+   "index": 118.038
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-03-01",
+   "index": 118.352
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-04-01",
+   "index": 118.764
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-05-01",
+   "index": 119.231
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-06-01",
+   "index": 119.698
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-07-01",
+   "index": 120.108
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-08-01",
+   "index": 120.419
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-09-01",
+   "index": 120.613
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-10-01",
+   "index": 120.701
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-11-01",
+   "index": 120.72
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2022-12-01",
+   "index": 120.724
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-01-01",
+   "index": 120.772
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-02-01",
+   "index": 120.91
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-03-01",
+   "index": 121.165
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-04-01",
+   "index": 121.534
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-05-01",
+   "index": 121.988
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-06-01",
+   "index": 122.474
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-07-01",
+   "index": 122.934
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-08-01",
+   "index": 123.314
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-09-01",
+   "index": 123.582
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-10-01",
+   "index": 123.731
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-11-01",
+   "index": 123.784
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2023-12-01",
+   "index": 123.79
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-01-01",
+   "index": 123.806
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-02-01",
+   "index": 123.89
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-03-01",
+   "index": 124.082
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-04-01",
+   "index": 124.397
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-05-01",
+   "index": 124.818
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-06-01",
+   "index": 125.305
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-07-01",
+   "index": 125.799
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-08-01",
+   "index": 126.241
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-09-01",
+   "index": 126.583
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-10-01",
+   "index": 126.804
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-11-01",
+   "index": 126.91
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2024-12-01",
+   "index": 126.937
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-01-01",
+   "index": 126.939
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-02-01",
+   "index": 126.98
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-03-01",
+   "index": 127.11
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-04-01",
+   "index": 127.362
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-05-01",
+   "index": 127.735
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-06-01",
+   "index": 128.203
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-07-01",
+   "index": 128.713
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-08-01",
+   "index": 129.204
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-09-01",
+   "index": 129.618
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-10-01",
+   "index": 129.916
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-11-01",
+   "index": 130.088
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2025-12-01",
+   "index": 130.156
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-01-01",
+   "index": 130.165
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-02-01",
+   "index": 130.177
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-03-01",
+   "index": 130.252
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-04-01",
+   "index": 130.438
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-05-01",
+   "index": 130.752
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-06-01",
+   "index": 131.182
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-07-01",
+   "index": 131.688
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-08-01",
+   "index": 132.21
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-09-01",
+   "index": 132.685
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-10-01",
+   "index": 133.062
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-11-01",
+   "index": 133.311
+  },
+  {
+   "region": "fakeburgh",
+   "month": "2026-12-01",
+   "index": 133.437
+  },
+  {
+   "region": "demoville",
+   "month": "2015-01-01",
+   "index": 100.0
+  },
+  {
+   "region": "demoville",
+   "month": "2015-02-01",
+   "index": 100.484
+  },
+  {
+   "region": "demoville",
+   "month": "2015-03-01",
+   "index": 100.923
+  },
+  {
+   "region": "demoville",
+   "month": "2015-04-01",
+   "index": 101.28
+  },
+  {
+   "region": "demoville",
+   "month": "2015-05-01",
+   "index": 101.54
+  },
+  {
+   "region": "demoville",
+   "month": "2015-06-01",
+   "index": 101.71
+  },
+  {
+   "region": "demoville",
+   "month": "2015-07-01",
+   "index": 101.82
+  },
+  {
+   "region": "demoville",
+   "month": "2015-08-01",
+   "index": 101.916
+  },
+  {
+   "region": "demoville",
+   "month": "2015-09-01",
+   "index": 102.047
+  },
+  {
+   "region": "demoville",
+   "month": "2015-10-01",
+   "index": 102.254
+  },
+  {
+   "region": "demoville",
+   "month": "2015-11-01",
+   "index": 102.56
+  },
+  {
+   "region": "demoville",
+   "month": "2015-12-01",
+   "index": 102.964
+  },
+  {
+   "region": "demoville",
+   "month": "2016-01-01",
+   "index": 103.441
+  },
+  {
+   "region": "demoville",
+   "month": "2016-02-01",
+   "index": 103.948
+  },
+  {
+   "region": "demoville",
+   "month": "2016-03-01",
+   "index": 104.435
+  },
+  {
+   "region": "demoville",
+   "month": "2016-04-01",
+   "index": 104.857
+  },
+  {
+   "region": "demoville",
+   "month": "2016-05-01",
+   "index": 105.185
+  },
+  {
+   "region": "demoville",
+   "month": "2016-06-01",
+   "index": 105.411
+  },
+  {
+   "region": "demoville",
+   "month": "2016-07-01",
+   "index": 105.556
+  },
+  {
+   "region": "demoville",
+   "month": "2016-08-01",
+   "index": 105.658
+  },
+  {
+   "region": "demoville",
+   "month": "2016-09-01",
+   "index": 105.767
+  },
+  {
+   "region": "demoville",
+   "month": "2016-10-01",
+   "index": 105.933
+  },
+  {
+   "region": "demoville",
+   "month": "2016-11-01",
+   "index": 106.191
+  },
+  {
+   "region": "demoville",
+   "month": "2016-12-01",
+   "index": 106.554
+  },
+  {
+   "region": "demoville",
+   "month": "2017-01-01",
+   "index": 107.01
+  },
+  {
+   "region": "demoville",
+   "month": "2017-02-01",
+   "index": 107.524
+  },
+  {
+   "region": "demoville",
+   "month": "2017-03-01",
+   "index": 108.048
+  },
+  {
+   "region": "demoville",
+   "month": "2017-04-01",
+   "index": 108.529
+  },
+  {
+   "region": "demoville",
+   "month": "2017-05-01",
+   "index": 108.926
+  },
+  {
+   "region": "demoville",
+   "month": "2017-06-01",
+   "index": 109.22
+  },
+  {
+   "region": "demoville",
+   "month": "2017-07-01",
+   "index": 109.414
+  },
+  {
+   "region": "demoville",
+   "month": "2017-08-01",
+   "index": 109.539
+  },
+  {
+   "region": "demoville",
+   "month": "2017-09-01",
+   "index": 109.641
+  },
+  {
+   "region": "demoville",
+   "month": "2017-10-01",
+   "index": 109.775
+  },
+  {
+   "region": "demoville",
+   "month": "2017-11-01",
+   "index": 109.985
+  },
+  {
+   "region": "demoville",
+   "month": "2017-12-01",
+   "index": 110.299
+  },
+  {
+   "region": "demoville",
+   "month": "2018-01-01",
+   "index": 110.72
+  },
+  {
+   "region": "demoville",
+   "month": "2018-02-01",
+   "index": 111.225
+  },
+  {
+   "region": "demoville",
+   "month": "2018-03-01",
+   "index": 111.77
+  },
+  {
+   "region": "demoville",
+   "month": "2018-04-01",
+   "index": 112.3
+  },
+  {
+   "region": "demoville",
+   "month": "2018-05-01",
+   "index": 112.766
+  },
+  {
+   "region": "demoville",
+   "month": "2018-06-01",
+   "index": 113.132
+  },
+  {
+   "region": "demoville",
+   "month": "2018-07-01",
+   "index": 113.39
+  },
+  {
+   "region": "demoville",
+   "month": "2018-08-01",
+   "index": 113.555
+  },
+  {
+   "region": "demoville",
+   "month": "2018-09-01",
+   "index": 113.668
+  },
+  {
+   "region": "demoville",
+   "month": "2018-10-01",
+   "index": 113.781
+  },
+  {
+   "region": "demoville",
+   "month": "2018-11-01",
+   "index": 113.949
+  },
+  {
+   "region": "demoville",
+   "month": "2018-12-01",
+   "index": 114.212
+  },
+  {
+   "region": "demoville",
+   "month": "2019-01-01",
+   "index": 114.587
+  },
+  {
+   "region": "demoville",
+   "month": "2019-02-01",
+   "index": 115.067
+  },
+  {
+   "region": "demoville",
+   "month": "2019-03-01",
+   "index": 115.615
+  },
+  {
+   "region": "demoville",
+   "month": "2019-04-01",
+   "index": 116.18
+  },
+  {
+   "region": "demoville",
+   "month": "2019-05-01",
+   "index": 116.706
+  },
+  {
+   "region": "demoville",
+   "month": "2019-06-01",
+   "index": 117.148
+  },
+  {
+   "region": "demoville",
+   "month": "2019-07-01",
+   "index": 117.479
+  },
+  {
+   "region": "demoville",
+   "month": "2019-08-01",
+   "index": 117.701
+  },
+  {
+   "region": "demoville",
+   "month": "2019-09-01",
+   "index": 117.842
+  },
+  {
+   "region": "demoville",
+   "month": "2019-10-01",
+   "index": 117.953
+  },
+  {
+   "region": "demoville",
+   "month": "2019-11-01",
+   "index": 118.088
+  },
+  {
+   "region": "demoville",
+   "month": "2019-12-01",
+   "index": 118.301
+  },
+  {
+   "region": "demoville",
+   "month": "2020-01-01",
+   "index": 118.624
+  },
+  {
+   "region": "demoville",
+   "month": "2020-02-01",
+   "index": 119.063
+  },
+  {
+   "region": "demoville",
+   "month": "2020-03-01",
+   "index": 119.596
+  },
+  {
+   "region": "demoville",
+   "month": "2020-04-01",
+   "index": 120.18
+  },
+  {
+   "region": "demoville",
+   "month": "2020-05-01",
+   "index": 120.756
+  },
+  {
+   "region": "demoville",
+   "month": "2020-06-01",
+   "index": 121.268
+  },
+  {
+   "region": "demoville",
+   "month": "2020-07-01",
+   "index": 121.678
+  },
+  {
+   "region": "demoville",
+   "month": "2020-08-01",
+   "index": 121.971
+  },
+  {
+   "region": "demoville",
+   "month": "2020-09-01",
+   "index": 122.16
+  },
+  {
+   "region": "demoville",
+   "month": "2020-10-01",
+   "index": 122.285
+  },
+  {
+   "region": "demoville",
+   "month": "2020-11-01",
+   "index": 122.404
+  },
+  {
+   "region": "demoville",
+   "month": "2020-12-01",
+   "index": 122.573
+  },
+  {
+   "region": "demoville",
+   "month": "2021-01-01",
+   "index": 122.841
+  },
+  {
+   "region": "demoville",
+   "month": "2021-02-01",
+   "index": 123.229
+  },
+  {
+   "region": "demoville",
+   "month": "2021-03-01",
+   "index": 123.731
+  },
+  {
+   "region": "demoville",
+   "month": "2021-04-01",
+   "index": 124.314
+  },
+  {
+   "region": "demoville",
+   "month": "2021-05-01",
+   "index": 124.923
+  },
+  {
+   "region": "demoville",
+   "month": "2021-06-01",
+   "index": 125.499
+  },
+  {
+   "region": "demoville",
+   "month": "2021-07-01",
+   "index": 125.988
+  },
+  {
+   "region": "demoville",
+   "month": "2021-08-01",
+   "index": 126.36
+  },
+  {
+   "region": "demoville",
+   "month": "2021-09-01",
+   "index": 126.614
+  },
+  {
+   "region": "demoville",
+   "month": "2021-10-01",
+   "index": 126.775
+  },
+  {
+   "region": "demoville",
+   "month": "2021-11-01",
+   "index": 126.894
+  },
+  {
+   "region": "demoville",
+   "month": "2021-12-01",
+   "index": 127.033
+  },
+  {
+   "region": "demoville",
+   "month": "2022-01-01",
+   "index": 127.248
+  },
+  {
+   "region": "demoville",
+   "month": "2022-02-01",
+   "index": 127.579
+  },
+  {
+   "region": "demoville",
+   "month": "2022-03-01",
+   "index": 128.035
+  },
+  {
+   "region": "demoville",
+   "month": "2022-04-01",
+   "index": 128.598
+  },
+  {
+   "region": "demoville",
+   "month": "2022-05-01",
+   "index": 129.222
+  },
+  {
+   "region": "demoville",
+   "month": "2022-06-01",
+   "index": 129.847
+  },
+  {
+   "region": "demoville",
+   "month": "2022-07-01",
+   "index": 130.41
+  },
+  {
+   "region": "demoville",
+   "month": "2022-08-01",
+   "index": 130.868
+  },
+  {
+   "region": "demoville",
+   "month": "2022-09-01",
+   "index": 131.199
+  },
+  {
+   "region": "demoville",
+   "month": "2022-10-01",
+   "index": 131.415
+  },
+  {
+   "region": "demoville",
+   "month": "2022-11-01",
+   "index": 131.556
+  },
+  {
+   "region": "demoville",
+   "month": "2022-12-01",
+   "index": 131.681
+  },
+  {
+   "region": "demoville",
+   "month": "2023-01-01",
+   "index": 131.853
+  },
+  {
+   "region": "demoville",
+   "month": "2023-02-01",
+   "index": 132.124
+  },
+  {
+   "region": "demoville",
+   "month": "2023-03-01",
+   "index": 132.524
+  },
+  {
+   "region": "demoville",
+   "month": "2023-04-01",
+   "index": 133.05
+  },
+  {
+   "region": "demoville",
+   "month": "2023-05-01",
+   "index": 133.668
+  },
+  {
+   "region": "demoville",
+   "month": "2023-06-01",
+   "index": 134.324
+  },
+  {
+   "region": "demoville",
+   "month": "2023-07-01",
+   "index": 134.951
+  },
+  {
+   "region": "demoville",
+   "month": "2023-08-01",
+   "index": 135.493
+  },
+  {
+   "region": "demoville",
+   "month": "2023-09-01",
+   "index": 135.911
+  },
+  {
+   "region": "demoville",
+   "month": "2023-10-01",
+   "index": 136.199
+  },
+  {
+   "region": "demoville",
+   "month": "2023-11-01",
+   "index": 136.383
+  },
+  {
+   "region": "demoville",
+   "month": "2023-12-01",
+   "index": 136.514
+  },
+  {
+   "region": "demoville",
+   "month": "2024-01-01",
+   "index": 136.657
+  },
+  {
+   "region": "demoville",
+   "month": "2024-02-01",
+   "index": 136.875
+  },
+  {
+   "region": "demoville",
+   "month": "2024-03-01",
+   "index": 137.212
+  },
+  {
+   "region": "demoville",
+   "month": "2024-04-01",
+   "index": 137.686
+  },
+  {
+   "region": "demoville",
+   "month": "2024-05-01",
+   "index": 138.279
+  },
+  {
+   "region": "demoville",
+   "month": "2024-06-01",
+   "index": 138.945
+  },
+  {
+   "region": "demoville",
+   "month": "2024-07-01",
+   "index": 139.621
+  },
+  {
+   "region": "demoville",
+   "month": "2024-08-01",
+   "index": 140.239
+  },
+  {
+   "region": "demoville",
+   "month": "2024-09-01",
+   "index": 140.749
+  },
+  {
+   "region": "demoville",
+   "month": "2024-10-01",
+   "index": 141.123
+  },
+  {
+   "region": "demoville",
+   "month": "2024-11-01",
+   "index": 141.37
+  },
+  {
+   "region": "demoville",
+   "month": "2024-12-01",
+   "index": 141.529
+  },
+  {
+   "region": "demoville",
+   "month": "2025-01-01",
+   "index": 141.662
+  },
+  {
+   "region": "demoville",
+   "month": "2025-02-01",
+   "index": 141.836
+  },
+  {
+   "region": "demoville",
+   "month": "2025-03-01",
+   "index": 142.112
+  },
+  {
+   "region": "demoville",
+   "month": "2025-04-01",
+   "index": 142.523
+  },
+  {
+   "region": "demoville",
+   "month": "2025-05-01",
+   "index": 143.072
+  },
+  {
+   "region": "demoville",
+   "month": "2025-06-01",
+   "index": 143.727
+  },
+  {
+   "region": "demoville",
+   "month": "2025-07-01",
+   "index": 144.431
+  },
+  {
+   "region": "demoville",
+   "month": "2025-08-01",
+   "index": 145.114
+  },
+  {
+   "region": "demoville",
+   "month": "2025-09-01",
+   "index": 145.712
+  },
+  {
+   "region": "demoville",
+   "month": "2025-10-01",
+   "index": 146.181
+  },
+  {
+   "region": "demoville",
+   "month": "2025-11-01",
+   "index": 146.509
+  },
+  {
+   "region": "demoville",
+   "month": "2025-12-01",
+   "index": 146.719
+  },
+  {
+   "region": "demoville",
+   "month": "2026-01-01",
+   "index": 146.864
+  },
+  {
+   "region": "demoville",
+   "month": "2026-02-01",
+   "index": 147.011
+  },
+  {
+   "region": "demoville",
+   "month": "2026-03-01",
+   "index": 147.232
+  },
+  {
+   "region": "demoville",
+   "month": "2026-04-01",
+   "index": 147.576
+  },
+  {
+   "region": "demoville",
+   "month": "2026-05-01",
+   "index": 148.066
+  },
+  {
+   "region": "demoville",
+   "month": "2026-06-01",
+   "index": 148.69
+  },
+  {
+   "region": "demoville",
+   "month": "2026-07-01",
+   "index": 149.4
+  },
+  {
+   "region": "demoville",
+   "month": "2026-08-01",
+   "index": 150.129
+  },
+  {
+   "region": "demoville",
+   "month": "2026-09-01",
+   "index": 150.807
+  },
+  {
+   "region": "demoville",
+   "month": "2026-10-01",
+   "index": 151.373
+  },
+  {
+   "region": "demoville",
+   "month": "2026-11-01",
+   "index": 151.795
+  },
+  {
+   "region": "demoville",
+   "month": "2026-12-01",
+   "index": 152.077
+  }
+ ]
+}
