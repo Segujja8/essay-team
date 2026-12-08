@@ -152,6 +152,7 @@ docs/             architecture, data sources, API, deployment, roadmap
 * [REST API](docs/api.md) and [OpenAPI spec](docs/openapi.json)
 * [Deployment](docs/deployment.md)
 * [Roadmap](docs/roadmap.md)
+* [Original project brief and handover prompt](docs/project-brief.md)
 
 ## Known limitations
 
