@@ -16,3 +16,9 @@ Two layers of protection:
 The hash lock stops accidental and agent-driven edits. It does not stop
 someone with shell access; OS permissions and (later) signing with a key held
 outside the host cover that.
+
+## Update 2026-12-09: solo-operator rule
+Tighter-only changes are approved immediately. Any change that loosens a
+limit needs a second person, or the same person after 24 hours. The last
+approved file is kept as `risk_limits.approved.yaml` for comparison; if it is
+missing or does not match the lock, every change counts as loosening.

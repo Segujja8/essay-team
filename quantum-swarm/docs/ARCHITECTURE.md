@@ -295,3 +295,5 @@ See `docs/adr/`. Current:
 - ADR-0004 SQLite first, PostgreSQL-compatible schema
 - ADR-0005 Hash-locked risk limits with code-level hard ceilings
 - ADR-0006 Quantum research isolated from production
+- ADR-0007 Initial markets and broker shortlist
+- ADR-0008 Run on own computer until Phase 11

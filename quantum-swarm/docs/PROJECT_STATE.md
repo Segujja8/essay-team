@@ -12,10 +12,12 @@ _Last updated: 2026-12-09 · Current phase: **1 (complete, awaiting review)** ·
 - SQLite schema (25 tables) with DB-level guards: no self-approval, APPROVE needs risk approval, unique idempotency keys, active strategies need human approver, agents cannot change limits, append-only hash-chained audit log.
 - Protected risk limits: YAML + SHA-256 lock + hard ceilings in code + two-step change CLI.
 - Security and fail-safe design (`docs/SECURITY.md`).
-- 65 automated tests, all passing.
+- 72 automated tests, all passing.
+- `scripts/demo.py` walkthrough of the safety rules.
 
 ## Outstanding (next: Phase 2)
-- [ ] Choose free data sources per market; record licence terms.
+- [ ] Choose free data sources for UCITS ETFs/ETCs, FX and macro series; record licence terms.
+- [ ] Define the Tier 1 universe (~20–30 ETFs/ETCs).
 - [ ] Data source adapter interface and first daily-bar adapter.
 - [ ] Point-in-time `bars_as_of` query API.
 - [ ] Data integrity checks (A15) writing `data_quality_flags`.
@@ -23,11 +25,11 @@ _Last updated: 2026-12-09 · Current phase: **1 (complete, awaiting review)** ·
 - [ ] Wire `limits_cli` steps into `limit_change_requests` and the audit log (planned for Phase 5).
 - [ ] CI workflow (pytest, ruff, schema check, secret scan).
 
-## Open questions for the operator
-1. Which markets matter most first? Suggested order for £1,000: US/global ETFs and large-cap shares (fractional, no stamp duty) → major FX pairs → spot crypto → commodity ETFs.
-2. Which brokers do you already hold accounts with? (Affects Phase 7 evaluation.)
-3. Are you happy with a solo-operator approval rule (same person may approve a limit change after a 24-hour cooling-off period)?
-4. Where will it run: your own computer, or a small VPS?
+## Operator choices (delegated to the team, 2026-12-09)
+1. **Markets:** LSE-listed UCITS ETFs/ETCs first (indices, sectors, bonds, commodities); then BTC/ETH spot; then US large-cap shares. FX used as data only, not traded (UK retail FX is leveraged). See ADR-0007.
+2. **Brokers:** built-in paper simulator until Phase 11. Shortlist for Phase 7: Trading 212 and Interactive Brokers UK (ETFs/shares), Kraken (crypto). See ADR-0007.
+3. **Limit changes:** solo-operator rule. Tighter-only changes apply immediately; any loosening needs a 24-hour cooling-off. Implemented in `limits_cli`.
+4. **Hosting:** own computer until Phase 11, then a small always-on server (~£4–6/month). See ADR-0008.
 
 ## Decision log
 | Date | Decision | Ref |
@@ -38,6 +40,9 @@ _Last updated: 2026-12-09 · Current phase: **1 (complete, awaiting review)** ·
 | 2026-12-09 | SQLite first, decimals as TEXT, Postgres-portable | ADR-0004 |
 | 2026-12-09 | Hash-locked limits with code hard ceilings | ADR-0005 |
 | 2026-12-09 | Quantum research isolated; no assumed advantage | ADR-0006 |
+| 2026-12-09 | Markets: UCITS ETFs/ETCs first, FX data-only | ADR-0007 |
+| 2026-12-09 | Own computer until Phase 11 | ADR-0008 |
+| 2026-12-09 | Tighten-now / loosen-after-24h limit rule | ADR-0005 |
 | 2026-12-09 | Project lives in `quantum-swarm/` inside the `essay-team` repo for now; can be moved to its own repo later with history | — |
 
 ## Known limitations (Phase 1)

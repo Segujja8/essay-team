@@ -87,6 +87,38 @@ class RiskLimits(BaseModel):
         return self
 
 
+# Direction in which each field becomes SAFER. Any field not listed here
+# (e.g. starting_equity_gbp) counts as loosening whenever it changes.
+_LOWER_IS_TIGHTER = frozenset({
+    "risk_per_trade_pct", "max_risk_per_trade_pct", "max_aggregate_open_risk_pct",
+    "max_daily_loss_pct", "max_weekly_loss_pct", "max_drawdown_pct", "max_open_positions",
+    "max_gross_exposure_pct", "max_cost_to_risk_ratio", "max_quote_age_seconds",
+    "max_bar_age_hours", "max_correlated_cluster_positions", "correlation_cluster_threshold",
+})
+_HIGHER_IS_TIGHTER = frozenset({"gap_multiplier", "min_independent_confirmations", "min_reward_to_risk"})
+_IGNORED = frozenset({"version"})
+
+
+def loosened_fields(old: RiskLimits, new: RiskLimits) -> list[str]:
+    """Fields where ``new`` is riskier than ``old``. Empty list = tighten-only change."""
+    out: list[str] = []
+    for name in RiskLimits.model_fields:
+        a, b = getattr(old, name), getattr(new, name)
+        if name in _IGNORED or a == b:
+            continue
+        if name in _LOWER_IS_TIGHTER and b < a:
+            continue
+        if name in _HIGHER_IS_TIGHTER and b > a:
+            continue
+        out.append(name)
+    return out
+
+
+def parse_limits_file(path: Path) -> RiskLimits:
+    raw = yaml.safe_load(path.read_text())
+    return RiskLimits.model_validate({k: (str(v) if isinstance(v, float) else v) for k, v in raw.items()})
+
+
 def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 

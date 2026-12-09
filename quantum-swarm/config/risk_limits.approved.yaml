@@ -1,0 +1,28 @@
+# QUANTUM SWARM risk limits.
+# PROTECTED FILE: the engine refuses to start if this file's SHA-256 does not
+# match config/risk_limits.lock. Change it only via:
+#   python -m quantum_swarm.config.limits_cli propose --by <you>
+#   python -m quantum_swarm.config.limits_cli approve --by <someone-else>
+# Values can only be TIGHTER than the hard ceilings in config/risk_limits.py.
+version: 1
+starting_equity_gbp: "1000"
+risk_per_trade_pct: "0.5"
+max_risk_per_trade_pct: "1.0"
+max_aggregate_open_risk_pct: "2.0"
+max_daily_loss_pct: "2.0"
+max_weekly_loss_pct: "4.0"
+max_drawdown_pct: "8.0"
+max_open_positions: 3
+leverage_enabled: false
+max_gross_exposure_pct: "100"
+gap_multiplier: "1.5"            # planned loss assumes stop fills 50% worse
+max_cost_to_risk_ratio: "0.25"   # round-trip costs may be at most 25% of planned risk
+max_quote_age_seconds: 900
+max_bar_age_hours: 96            # daily bars, allows for weekends
+max_correlated_cluster_positions: 2
+correlation_cluster_threshold: "0.7"
+min_independent_confirmations: 2
+min_reward_to_risk: "1.5"
+prohibit_martingale: true
+prohibit_averaging_down: true
+prohibit_unvalidated_grid: true
