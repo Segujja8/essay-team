@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "Regime": {
+      "enum": [
+        "BULL",
+        "BEAR",
+        "SIDEWAYS",
+        "UNKNOWN"
+      ],
+      "title": "Regime",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "excluded_reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Excluded Reasons",
+      "type": "object"
+    },
+    "payload_type": {
+      "const": "StrategySelection",
+      "default": "StrategySelection",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "regime": {
+      "$ref": "#/$defs/Regime"
+    },
+    "selected": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected",
+      "type": "array"
+    }
+  },
+  "required": [
+    "regime",
+    "selected"
+  ],
+  "title": "StrategySelection",
+  "type": "object"
+}

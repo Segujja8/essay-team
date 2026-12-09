@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "RiskVerdict": {
+      "enum": [
+        "APPROVED",
+        "VETOED"
+      ],
+      "title": "RiskVerdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "aggregate_open_risk_pct": {
+      "minimum": 0,
+      "title": "Aggregate Open Risk Pct",
+      "type": "number"
+    },
+    "approved_quantity": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Approved Quantity",
+      "type": "string"
+    },
+    "checks": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "limits_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Limits Hash",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "RiskAssessment",
+      "default": "RiskAssessment",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "planned_loss": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Planned Loss",
+      "type": "string"
+    },
+    "planned_loss_pct_equity": {
+      "minimum": 0,
+      "title": "Planned Loss Pct Equity",
+      "type": "number"
+    },
+    "proposal_id": {
+      "format": "uuid",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/RiskVerdict"
+    },
+    "veto_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Veto Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "verdict",
+    "approved_quantity",
+    "planned_loss",
+    "planned_loss_pct_equity",
+    "aggregate_open_risk_pct",
+    "limits_hash",
+    "checks"
+  ],
+  "title": "RiskAssessment",
+  "type": "object"
+}

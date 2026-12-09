@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "payload_type": {
+      "const": "DataIntegrityReport",
+      "default": "DataIntegrityReport",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "quote_age_seconds": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quote Age Seconds"
+    },
+    "symbol": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Symbol"
+    }
+  },
+  "required": [
+    "symbol",
+    "passed"
+  ],
+  "title": "DataIntegrityReport",
+  "type": "object"
+}

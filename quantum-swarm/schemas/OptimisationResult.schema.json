@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "baseline_method": {
+      "title": "Baseline Method",
+      "type": "string"
+    },
+    "baseline_objective_value": {
+      "title": "Baseline Objective Value",
+      "type": "number"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "objective_value": {
+      "title": "Objective Value",
+      "type": "number"
+    },
+    "payload_type": {
+      "const": "OptimisationResult",
+      "default": "OptimisationResult",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "research_only": {
+      "const": true,
+      "default": true,
+      "title": "Research Only",
+      "type": "boolean"
+    },
+    "runtime_seconds": {
+      "minimum": 0,
+      "title": "Runtime Seconds",
+      "type": "number"
+    },
+    "weights": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "required": [
+    "method",
+    "baseline_method",
+    "objective_value",
+    "baseline_objective_value",
+    "runtime_seconds",
+    "weights"
+  ],
+  "title": "OptimisationResult",
+  "type": "object"
+}

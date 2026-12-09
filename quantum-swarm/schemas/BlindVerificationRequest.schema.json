@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "Market": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "INDEX",
+        "FOREX",
+        "CRYPTO",
+        "COMMODITY"
+      ],
+      "title": "Market",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What Agent 13 is allowed to see. Deliberately has NO direction, thesis,\nconfidence or originating agent: the information barrier is the schema.",
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "data_snapshot_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Data Snapshot Id",
+      "type": "string"
+    },
+    "market": {
+      "$ref": "#/$defs/Market"
+    },
+    "payload_type": {
+      "const": "BlindVerificationRequest",
+      "default": "BlindVerificationRequest",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "symbol": {
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+      "title": "Symbol",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol",
+    "market",
+    "as_of",
+    "data_snapshot_id"
+  ],
+  "title": "BlindVerificationRequest",
+  "type": "object"
+}

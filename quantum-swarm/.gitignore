@@ -1,0 +1,10 @@
+.env
+var/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+config/risk_limits.pending.json

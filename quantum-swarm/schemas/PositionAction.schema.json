@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "HOLD",
+        "EXIT",
+        "REDUCE"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "PositionAction",
+      "default": "PositionAction",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "position_id": {
+      "format": "uuid",
+      "title": "Position Id",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 500,
+      "title": "Reason",
+      "type": "string"
+    },
+    "reduce_fraction": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reduce Fraction"
+    }
+  },
+  "required": [
+    "position_id",
+    "action",
+    "reason"
+  ],
+  "title": "PositionAction",
+  "type": "object"
+}

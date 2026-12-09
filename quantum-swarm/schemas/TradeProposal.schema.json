@@ -1,0 +1,293 @@
+{
+  "$defs": {
+    "Direction": {
+      "enum": [
+        "LONG",
+        "SHORT"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One piece of evidence. ``data_sources`` and ``method_family`` drive\nindependence accounting: two items sharing both count as one confirmation.",
+      "properties": {
+        "agent": {
+          "pattern": "^A(0[1-9]|1[0-9]|2[0-5])$",
+          "title": "Agent",
+          "type": "string"
+        },
+        "claim": {
+          "maxLength": 1000,
+          "minLength": 3,
+          "title": "Claim",
+          "type": "string"
+        },
+        "data_sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Data Sources",
+          "type": "array"
+        },
+        "method_family": {
+          "maxLength": 64,
+          "minLength": 2,
+          "title": "Method Family",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "supports": {
+          "title": "Supports",
+          "type": "boolean"
+        },
+        "weight": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "agent",
+        "claim",
+        "supports",
+        "data_sources",
+        "method_family",
+        "observed_at"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Market": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "INDEX",
+        "FOREX",
+        "CRYPTO",
+        "COMMODITY"
+      ],
+      "title": "Market",
+      "type": "string"
+    },
+    "Regime": {
+      "enum": [
+        "BULL",
+        "BEAR",
+        "SIDEWAYS",
+        "UNKNOWN"
+      ],
+      "title": "Regime",
+      "type": "string"
+    },
+    "VolatilityRegime": {
+      "enum": [
+        "LOW",
+        "NORMAL",
+        "HIGH",
+        "UNKNOWN"
+      ],
+      "title": "VolatilityRegime",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contradictory_evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Contradictory Evidence",
+      "type": "array"
+    },
+    "correlation_exposure": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Correlation Exposure",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "current_price": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Current Price",
+      "type": "string"
+    },
+    "direction": {
+      "$ref": "#/$defs/Direction"
+    },
+    "entry_price": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Entry Price",
+      "type": "string"
+    },
+    "estimated_costs": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Estimated Costs",
+      "type": "string"
+    },
+    "expected_value_after_costs": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Expected Value After Costs",
+      "type": "string"
+    },
+    "holding_period_days": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Holding Period Days",
+      "type": "array"
+    },
+    "invalidation_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Invalidation Conditions",
+      "type": "array"
+    },
+    "market": {
+      "$ref": "#/$defs/Market"
+    },
+    "max_planned_loss": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Max Planned Loss",
+      "type": "string"
+    },
+    "originating_agent": {
+      "pattern": "^A(0[1-9]|1[0-9]|2[0-5])$",
+      "title": "Originating Agent",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "TradeProposal",
+      "default": "TradeProposal",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "position_size": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Position Size",
+      "type": "string"
+    },
+    "probability": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probability"
+    },
+    "probability_uncertainty": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probability Uncertainty"
+    },
+    "regime": {
+      "$ref": "#/$defs/Regime"
+    },
+    "risk_reward_ratio": {
+      "exclusiveMinimum": 0,
+      "title": "Risk Reward Ratio",
+      "type": "number"
+    },
+    "stop_loss": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Stop Loss",
+      "type": "string"
+    },
+    "strategy_id": {
+      "title": "Strategy Id",
+      "type": "string"
+    },
+    "strategy_version": {
+      "title": "Strategy Version",
+      "type": "string"
+    },
+    "supporting_evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Supporting Evidence",
+      "type": "array"
+    },
+    "symbol": {
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+      "title": "Symbol",
+      "type": "string"
+    },
+    "take_profit": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Take Profit",
+      "type": "string"
+    },
+    "trade_id": {
+      "format": "uuid",
+      "title": "Trade Id",
+      "type": "string"
+    },
+    "volatility_regime": {
+      "$ref": "#/$defs/VolatilityRegime"
+    }
+  },
+  "required": [
+    "symbol",
+    "market",
+    "strategy_id",
+    "strategy_version",
+    "direction",
+    "current_price",
+    "entry_price",
+    "stop_loss",
+    "take_profit",
+    "position_size",
+    "holding_period_days",
+    "max_planned_loss",
+    "estimated_costs",
+    "expected_value_after_costs",
+    "risk_reward_ratio",
+    "supporting_evidence",
+    "contradictory_evidence",
+    "regime",
+    "volatility_regime",
+    "invalidation_conditions",
+    "originating_agent"
+  ],
+  "title": "TradeProposal",
+  "type": "object"
+}

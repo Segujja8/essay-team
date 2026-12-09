@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "commission": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Commission",
+      "type": "string"
+    },
+    "financing": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Financing",
+      "type": "string"
+    },
+    "fx_conversion": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Fx Conversion",
+      "type": "string"
+    },
+    "min_order_notional": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Min Order Notional",
+      "type": "string"
+    },
+    "min_order_qty": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Min Order Qty",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "CostEstimate",
+      "default": "CostEstimate",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "slippage": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Slippage",
+      "type": "string"
+    },
+    "spread_cost": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Spread Cost",
+      "type": "string"
+    },
+    "symbol": {
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+      "title": "Symbol",
+      "type": "string"
+    },
+    "taxes": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Taxes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol",
+    "commission",
+    "spread_cost",
+    "slippage",
+    "taxes",
+    "financing",
+    "fx_conversion",
+    "min_order_notional",
+    "min_order_qty"
+  ],
+  "title": "CostEstimate",
+  "type": "object"
+}

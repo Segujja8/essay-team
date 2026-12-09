@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "calibrated": {
+      "title": "Calibrated",
+      "type": "boolean"
+    },
+    "calibration_error": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Error"
+    },
+    "horizon_days": {
+      "maximum": 60,
+      "minimum": 1,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "ModelPrediction",
+      "default": "ModelPrediction",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "prob_up": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Prob Up",
+      "type": "number"
+    },
+    "symbol": {
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+      "title": "Symbol",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol",
+    "model_id",
+    "model_version",
+    "horizon_days",
+    "prob_up",
+    "calibrated"
+  ],
+  "title": "ModelPrediction",
+  "type": "object"
+}

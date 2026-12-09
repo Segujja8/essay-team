@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cvar_95_pct": {
+      "title": "Cvar 95 Pct",
+      "type": "number"
+    },
+    "expected_return_pct": {
+      "title": "Expected Return Pct",
+      "type": "number"
+    },
+    "max_drawdown_p95_pct": {
+      "title": "Max Drawdown P95 Pct",
+      "type": "number"
+    },
+    "n_paths": {
+      "minimum": 100,
+      "title": "N Paths",
+      "type": "integer"
+    },
+    "payload_type": {
+      "const": "SimulationReport",
+      "default": "SimulationReport",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "prob_stop_hit": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Prob Stop Hit",
+      "type": "number"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "subject": {
+      "title": "Subject",
+      "type": "string"
+    },
+    "var_95_pct": {
+      "title": "Var 95 Pct",
+      "type": "number"
+    }
+  },
+  "required": [
+    "subject",
+    "n_paths",
+    "seed",
+    "expected_return_pct",
+    "var_95_pct",
+    "cvar_95_pct",
+    "prob_stop_hit",
+    "max_drawdown_p95_pct"
+  ],
+  "title": "SimulationReport",
+  "type": "object"
+}

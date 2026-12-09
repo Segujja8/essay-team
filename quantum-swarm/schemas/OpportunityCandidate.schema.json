@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "Market": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "INDEX",
+        "FOREX",
+        "CRYPTO",
+        "COMMODITY"
+      ],
+      "title": "Market",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "last_price": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,21}0*$)\\d{0,12}\\.\\d{0,8}0*$)",
+      "title": "Last Price",
+      "type": "string"
+    },
+    "market": {
+      "$ref": "#/$defs/Market"
+    },
+    "payload_type": {
+      "const": "OpportunityCandidate",
+      "default": "OpportunityCandidate",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "price_as_of": {
+      "format": "date-time",
+      "title": "Price As Of",
+      "type": "string"
+    },
+    "symbol": {
+      "maxLength": 32,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._/:\\-=^]+$",
+      "title": "Symbol",
+      "type": "string"
+    },
+    "trigger": {
+      "maxLength": 200,
+      "title": "Trigger",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol",
+    "market",
+    "trigger",
+    "last_price",
+    "price_as_of"
+  ],
+  "title": "OpportunityCandidate",
+  "type": "object"
+}

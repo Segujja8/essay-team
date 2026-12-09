@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "auto_deploy": {
+      "const": false,
+      "default": false,
+      "title": "Auto Deploy",
+      "type": "boolean"
+    },
+    "change_summary": {
+      "maxLength": 2000,
+      "title": "Change Summary",
+      "type": "string"
+    },
+    "evidence_trade_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Evidence Trade Ids",
+      "type": "array"
+    },
+    "payload_type": {
+      "const": "LearningProposal",
+      "default": "LearningProposal",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "proposal_id": {
+      "format": "uuid",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "target": {
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "target",
+    "change_summary",
+    "evidence_trade_ids"
+  ],
+  "title": "LearningProposal",
+  "type": "object"
+}

@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Regime": {
+      "enum": [
+        "BULL",
+        "BEAR",
+        "SIDEWAYS",
+        "UNKNOWN"
+      ],
+      "title": "Regime",
+      "type": "string"
+    },
+    "VolatilityRegime": {
+      "enum": [
+        "LOW",
+        "NORMAL",
+        "HIGH",
+        "UNKNOWN"
+      ],
+      "title": "VolatilityRegime",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "payload_type": {
+      "const": "RegimeClassification",
+      "default": "RegimeClassification",
+      "title": "Payload Type",
+      "type": "string"
+    },
+    "probability": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Probability",
+      "type": "number"
+    },
+    "scope": {
+      "maxLength": 64,
+      "title": "Scope",
+      "type": "string"
+    },
+    "trend_regime": {
+      "$ref": "#/$defs/Regime"
+    },
+    "volatility_regime": {
+      "$ref": "#/$defs/VolatilityRegime"
+    }
+  },
+  "required": [
+    "scope",
+    "trend_regime",
+    "volatility_regime",
+    "probability",
+    "model_id",
+    "as_of"
+  ],
+  "title": "RegimeClassification",
+  "type": "object"
+}
