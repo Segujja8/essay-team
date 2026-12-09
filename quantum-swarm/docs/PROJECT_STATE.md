@@ -6,7 +6,7 @@ _Last updated: 2026-12-09 · Current phase: **1 (complete, awaiting review)** ·
 
 ### Phase 1 — Requirements, architecture, repository structure
 - Architecture document with layers, data flow, 12-stage pipeline, independence accounting, risk-engine check order, cost and regulatory constraints (`docs/ARCHITECTURE.md`).
-- Six ADRs (`docs/adr/`).
+- Eight ADRs (`docs/adr/`).
 - Pydantic v2 contracts for all 17 payload types plus the envelope; JSON Schemas exported to `schemas/` (`docs/AGENT_CONTRACTS.md`).
 - Agent registry for all 25 agents with permissions and governance validation.
 - SQLite schema (25 tables) with DB-level guards: no self-approval, APPROVE needs risk approval, unique idempotency keys, active strategies need human approver, agents cannot change limits, append-only hash-chained audit log.
