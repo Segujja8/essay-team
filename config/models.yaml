@@ -1,0 +1,87 @@
+# Essay Team model routing: the ONLY file that names models or providers.
+# After editing, run:  python3 scripts/etctl.py install
+#
+# Model IDs use LiteLLM's "provider/model" form. Any value can be overridden
+# from .env with ${VAR:-default}, so you can swap a model without editing this file.
+# The non-Anthropic defaults come from LiteLLM's price list (v1.113); check them
+# against your provider's current model list before relying on them.
+
+version: 1
+
+# cloud  = cloud models, with cloud fallbacks
+# hybrid = cloud first, local Ollama as the last fallback
+# local  = local Ollama only (no API fees)
+# native = no gateway; Claude Code uses its own model for every agent (v1.1 behaviour)
+profile: ${ET_PROFILE:-cloud}
+
+# How Claude Code picks a model per agent when the gateway is used:
+#   litellm-direct = each agent's `model:` names its tier (et-write, et-mark, ...) and
+#                    Claude Code sends that name straight to LiteLLM. Every agent gets its own tier.
+#   aliases        = fallback for Claude Code versions that only accept opus/sonnet/haiku in
+#                    `model:`. Agents share those three slots (see alias_mode below).
+router: ${ET_ROUTER:-litellm-direct}
+
+gateway:
+  host: 127.0.0.1
+  port: ${ET_GATEWAY_PORT:-4000}
+
+providers:
+  anthropic: { key_env: ANTHROPIC_API_KEY }
+  openai:    { key_env: OPENAI_API_KEY }
+  gemini:    { key_env: GEMINI_API_KEY }
+  deepseek:  { key_env: DEEPSEEK_API_KEY }
+  xai:       { key_env: XAI_API_KEY }          # optional: no tier uses it by default
+  ollama_chat: { base_env: OLLAMA_BASE_URL, local: true }
+
+# Each tier: cloud = primary then fallbacks (in order); local = Ollama model.
+tiers:
+  orchestrate:   # runs /essay-team itself (the main Claude Code session)
+    cloud: ["${ET_ORCH_MODEL:-anthropic/claude-sonnet-5-5}", "deepseek/deepseek-v4-pro"]
+    local: "${ET_LOCAL_LARGE:-ollama_chat/qwen3:32b}"
+  research:      # source-finder: lots of search tool calls
+    cloud: ["${ET_RESEARCH_MODEL:-anthropic/claude-haiku-5-5}", "deepseek/deepseek-v4-flash"]
+    local: "${ET_LOCAL_LARGE:-ollama_chat/qwen3:32b}"
+  verify:        # source-checker: must NOT share a provider with `write`
+    cloud: ["${ET_VERIFY_MODEL:-openai/gpt-5.4-mini}", "gemini/gemini-3.8-flash"]
+    local: "${ET_LOCAL_VERIFY:-ollama_chat/mistral-small3.2:24b}"
+  write:         # essay-writer: planning, drafting, revisions
+    cloud: ["${ET_WRITE_MODEL:-anthropic/claude-sonnet-5-5}", "deepseek/deepseek-v4-pro"]
+    local: "${ET_LOCAL_LARGE:-ollama_chat/qwen3:32b}"
+  edit:          # humanizer: line editing
+    cloud: ["${ET_EDIT_MODEL:-anthropic/claude-haiku-5-5}", "deepseek/deepseek-v4-flash"]
+    local: "${ET_LOCAL_MEDIUM:-ollama_chat/qwen3:14b}"
+  mark:          # marker: must NOT share a provider with `write`
+    cloud: ["${ET_MARK_MODEL:-gemini/gemini-3.1-pro-preview}", "openai/gpt-5.4-mini"]
+    local: "${ET_LOCAL_VERIFY:-ollama_chat/mistral-small3.2:24b}"
+  background:    # Claude Code's own small calls (titles, WebFetch summaries)
+    cloud: ["${ET_BACKGROUND_MODEL:-anthropic/claude-haiku-5-5}", "deepseek/deepseek-v4-flash"]
+    local: "${ET_LOCAL_SMALL:-ollama_chat/qwen3:8b}"
+
+agents:
+  source-finder: research
+  source-checker: verify
+  essay-writer: write
+  humanizer: edit
+  marker: mark
+
+# Only used when router: aliases. Claude Code has three model slots plus the main
+# session, so agents share slots. The haiku slot also takes Claude Code's background calls.
+alias_mode:
+  slots:  { opus: write, sonnet: mark, haiku: research }
+  agents: { source-finder: haiku, source-checker: sonnet, essay-writer: opus, humanizer: haiku, marker: sonnet }
+
+# Verifier agents must use a different provider (cloud) or a different model
+# (local) from the drafting agent, fallbacks included. `etctl` refuses to build otherwise.
+independence:
+  enforce: true
+  drafter: essay-writer
+  verifiers: [source-checker, marker]
+
+budget:
+  currency: GBP
+  per_run: ${ET_BUDGET_PER_RUN:-2.00}     # one /essay-team run
+  monthly: ${ET_BUDGET_MONTHLY:-20.00}    # calendar month, all runs and ad-hoc use
+  usd_per_gbp: ${ET_USD_PER_GBP:-1.30}    # providers bill in USD: check the current rate
+  # The guard estimates each request before sending it and refuses any request
+  # that would push spend past a cap. Estimates assume up to this many output tokens:
+  est_output_tokens: 4096

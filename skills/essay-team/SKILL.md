@@ -20,6 +20,15 @@ source-finder → source-checker → essay-writer → humanizer → marker ⟲ (
 - Settings (use the default when not given): target mark **70** (a First), maximum **4** mark/fix rounds, word count from the question or mark scheme (otherwise ask).
 - **Referencing is always Harvard style, and every source must come from Google Scholar.** These are fixed rules (see "Referencing rules" below), not defaults. Pass them to every agent you launch.
 
+## Gateway, budget and resume (only when `$ESSAY_TEAM_HOME` is set)
+If `echo $ESSAY_TEAM_HOME` prints a path, this install uses the model-routing gateway. Then:
+- **Start:** run `python3 "$ESSAY_TEAM_HOME/scripts/etctl.py" start-run --label "<short essay title>"`. Running it again with the same label resumes the same run and budget.
+- **Spend:** after each step, run `python3 "$ESSAY_TEAM_HOME/scripts/etctl.py" status` and add the run spend to your progress report.
+- **Budget stop:** if any agent or request fails with `ESSAY_TEAM_BUDGET_EXCEEDED`, stop at once. Don't retry and don't launch more agents. Write `run-status.md` with the last completed step, the files produced and the spend, and tell the user they can raise the cap (`start-run --cap`) or resume later.
+- **Resume:** if the user says `resume`, check which outputs already exist (`sources.md`, `checked-sources.md`, `plan.md`, drafts, `marking-N.md`) and continue from the first missing step.
+- **Wrap-up:** run `python3 "$ESSAY_TEAM_HOME/scripts/etctl.py" end-run` and report the total spend.
+If `$ESSAY_TEAM_HOME` is empty, skip all of this and the script steps marked *(gateway)* below.
+
 ## Referencing rules (mandatory)
 **Search tool: OpenAlex connector.** source-finder searches with OpenAlex (`search_works`, `get_work`), and source-checker verifies every reference in one batch with OpenAlex `resolve_references`, which flags made-up citations as `none`. If the OpenAlex connector isn't connected, tell the user it can be added from the Connectors menu, then fall back to web search.
 
@@ -43,7 +52,8 @@ Launch the `source-finder` agent with the question, mark scheme and target count
 It writes `sources.md`: academic sources with links.
 
 ## 2. Check sources: `source-checker`
-Launch the `source-checker` agent on `sources.md`.
+*(gateway)* First run `python3 "$ESSAY_TEAM_HOME/scripts/openalex_check.py" sources.md --out openalex-check.md`. This is an automated existence check with no AI model. If it can't reach OpenAlex, carry on without it.
+Launch the `source-checker` agent on `sources.md` (and `openalex-check.md` if it exists).
 It opens every source and checks it actually says what source-finder claimed. It writes `checked-sources.md` and removes anything made up.
 If fewer than 6 sources are verified, run source-finder again for the gaps and then re-check, before moving on.
 
@@ -74,7 +84,8 @@ Show the user the plan summary and the humanizer's top fixes. Then **pause and o
 
 ## 4. Mark → fix → re-mark loop
 Repeat up to the maximum number of rounds:
-1. Launch the `marker` agent on the latest draft (prefer the user's edited version if they give one). It writes `marking-N.md` with a mark out of 100.
+1. *(gateway)* Run `python3 "$ESSAY_TEAM_HOME/scripts/verify_citations.py" <latest draft> --sources checked-sources.md --out citation-check.md`. This is an automated citation check with no AI model.
+   Then launch the `marker` agent on the latest draft (prefer the user's edited version if they give one), passing `citation-check.md` if it exists. It writes `marking-N.md` with a mark out of 100.
 2. If the mark is at least the target, stop.
 3. Otherwise launch `essay-writer` in revision mode with `marking-N.md`. It writes `essay-draft-vN.md`.
 4. Launch `humanizer` on the revised draft, since revisions bring AI patterns back. The next round marks the humanized version.
@@ -89,7 +100,7 @@ Report progress as a table after each round:
 If the mark stops improving (≤1 point gain across two rounds), stop and tell the user which feedback needs their own input (for example original argument, personal examples or data).
 
 ## 5. Wrap up
-Summarise: final mark and band, files produced (`sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-report.md`, `marking-*.md`), how many sources were verified or removed, and any `[NEEDS SOURCE]` flags left.
+Summarise: final mark and band, total spend *(gateway)*, files produced (`sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-report.md`, `marking-*.md`), how many sources were verified or removed, and any `[NEEDS SOURCE]` flags left.
 If the user wants a Word file, convert the final draft with `pandoc essay-draft-vN.md -o essay-final.docx` (if pandoc is installed).
 
 ## Ground rules

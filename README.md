@@ -44,7 +44,23 @@ Open Claude Code in a folder containing your essay files and run:
 /essay-team @essay-question.pdf @mark-scheme.pdf @example-essay.pdf words=2500 target=70
 ```
 
-Output files: `sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-report.md`, `marking-N.md`.
+Output files: `sources.md`, `checked-sources.md`, `plan.md`, drafts, `humanizer-report.md`, `marking-N.md` (plus `openalex-check.md` and `citation-check.md` when the gateway is set up).
+
+## Optional: any model, with spending caps
+
+You can run each agent on a different model (Anthropic, OpenAI, Google, DeepSeek, xAI or free local models through Ollama) and set hard £ limits per essay and per month. Everything is set in one file, `config/models.yaml`, and `/essay-team` works the same way as before.
+
+| Agent | Default tier | Why |
+|---|---|---|
+| source-finder | research (cheap, good at tool use) | many search calls |
+| source-checker | verify (**different provider from the writer**) | independent check |
+| essay-writer | write | the main drafting work |
+| humanizer | edit (cheap) | line editing |
+| marker | mark (**different provider from the writer**) | a model doesn't mark its own work |
+
+It also adds two checks that don't use any AI model: `scripts/openalex_check.py` (do the sources exist, are any retracted) and `scripts/verify_citations.py` (do the citations and the reference list match the verified sources).
+
+Setup, local models, budgets and rollback: **[docs/SETUP.md](docs/SETUP.md)**. If you skip it, nothing changes.
 
 ## Bonus skill: Lecture Podcast
 

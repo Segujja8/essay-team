@@ -1,0 +1,3 @@
+# Gateway and scripts (Python 3.10+). Not needed for profile: native.
+litellm[proxy]>=1.113
+pyyaml>=6

@@ -1,6 +1,6 @@
 {
   "name": "essay-team",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A team of five Claude Code sub-agents for university essays (find Google Scholar sources, verify them, draft against the mark scheme, humanize, and mark → fix → re-mark, Harvard referencing), plus /lecture-podcast, which turns lecture slides into an audio revision podcast saved to Google Drive.",
   "keywords": [
     "essay",

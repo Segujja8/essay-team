@@ -1,2 +1,6 @@
 .claude-flow/
 .DS_Store
+.env
+gateway/litellm.config.yaml
+gateway/claude-env.sh
+__pycache__/
